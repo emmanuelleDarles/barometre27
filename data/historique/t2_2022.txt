@@ -1,0 +1,48 @@
+# Duels avec Macron (pivot MAC) — base NSPPolls, 15 oct.–12 déc. 2021
+# challenger|institut|fin|échantillon|% challenger|% pivot
+LP|Harris Interactive|2021-10-18|2006|46|54
+LP|OpinionWay|2021-11-17|1454|44|56
+LP|Harris Interactive|2021-11-08|2001|45|55
+LP|Elabe|2021-11-11|1082|42|58
+LP|Elabe|2021-11-24|1042|45|55
+LP|Harris Interactive|2021-12-06|2129|45|55
+LP|Ifop|2021-11-25|1351|46|54
+LP|Harris Interactive|2021-10-25|2060|45|55
+LP|Harris Interactive|2021-11-29|2071|46|54
+LP|Harris Interactive|2021-10-30|2003|46|54
+LP|Elabe|2021-10-27|948|45|55
+LP|Ifop|2021-11-05|1358|44|56
+LP|Harris Interactive|2021-11-22|2120|45|55
+LP|Harris Interactive|2021-11-15|2027|41|59
+LP|Ifop|2021-12-06|1341|44|56
+LP|Odoxa|2021-12-09|1815|42|58
+PEC|Harris Interactive|2021-10-18|2006|43|57
+PEC|Harris Interactive|2021-11-08|2001|43|57
+PEC|Harris Interactive|2021-10-25|2060|42|58
+PEC|Harris Interactive|2021-11-29|2071|41|59
+PEC|Harris Interactive|2021-10-30|2003|43|57
+PEC|Ifop|2021-11-05|1358|45|55
+PEC|Harris Interactive|2021-11-22|2120|42|58
+PEC|Harris Interactive|2021-11-15|2027|42|58
+PEC|Harris Interactive|2021-12-06|2129|47|53
+PEC|Ifop|2021-12-06|1341|48|52
+PEC|Odoxa|2021-12-09|1815|49|51
+ZEM|Harris Interactive|2021-10-18|2006|43|57
+ZEM|Harris Interactive|2021-11-08|2001|42|58
+ZEM|Elabe|2021-11-11|1082|35|65
+ZEM|Harris Interactive|2021-12-06|2129|38|62
+ZEM|Harris Interactive|2021-10-25|2060|42|58
+ZEM|Harris Interactive|2021-11-29|2071|40|60
+ZEM|Harris Interactive|2021-10-30|2003|43|57
+ZEM|Elabe|2021-10-27|948|39|61
+ZEM|Ifop|2021-11-05|1358|41|59
+ZEM|Harris Interactive|2021-11-22|2120|41|59
+ZEM|Harris Interactive|2021-11-15|2027|44|56
+ZEM|Ifop|2021-12-06|1341|37|63
+JLM|Harris Interactive|2021-10-18|2006|38|62
+JLM|Harris Interactive|2021-11-08|2001|37|63
+JLM|Harris Interactive|2021-10-25|2060|38|62
+JLM|Harris Interactive|2021-11-29|2071|36|64
+JLM|Harris Interactive|2021-10-30|2003|38|62
+JLM|Harris Interactive|2021-11-22|2120|36|64
+JLM|Harris Interactive|2021-11-15|2027|36|64

@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Sauvegardes
+sauvegardes/
+*.bak
+*.backup
+*.avant-*
+*.old
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+tmp/
+
+# Système et IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Infrastructure privée
+installer_node10.sh
+installer_node*.sh

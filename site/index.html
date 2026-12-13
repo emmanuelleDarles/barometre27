@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2347a5">
+<meta name="description" content="Tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable, corrigé des biais des instituts et mis à jour chaque jour. Méthode publique, site indépendant.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baromètre 27">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Baromètre 27 · Présidentielle 2027">
+<meta property="og:description" content="Tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable, corrigé des biais des instituts et mis à jour chaque jour. Méthode publique, site indépendant.">
+<meta property="og:url" content="https://barometre27.fr/">
+<meta property="og:image" content="https://barometre27.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baromètre 27 : tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Baromètre 27 · Présidentielle 2027">
+<meta name="twitter:description" content="Tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable, corrigé des biais des instituts et mis à jour chaque jour. Méthode publique, site indépendant.">
+<meta name="twitter:image" content="https://barometre27.fr/og-image.png">
+<title>Baromètre 27 · Présidentielle 2027</title>
+<meta name="claude:search" content="Baromètre 27 réunit tous les sondages de l'élection présidentielle française de 2027 en une moyenne corrigée, mise à jour chaque jour, présentée comme une carte électorale à tampons. On y lit les scores estimés du premier tour, les duels du second tour, l'évolution semaine par semaine et la liste de tous les sondages. Six jeux sur les scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#4a5675;--blue:#2347a5;--red:#d7263d;--line:#c9d3ea;--tint:#eef2fb;--stamp:#2347a5;--ok:#1e7a46}
+@supports (color:#000;color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1838);--paper:light-dark(#ffffff,#13214a);--ink:light-dark(#14213d,#eef1fa);--mut:light-dark(#4a5675,#b4bdd6);--blue:light-dark(#2347a5,#8fa9ff);--red:light-dark(#d7263d,#ff7a87);--line:light-dark(#c9d3ea,#2f3f6e);--tint:light-dark(#eef2fb,#1a2a5a);--stamp:light-dark(#2347a5,#a9bcff);--ok:light-dark(#1e7a46,#7fdba5)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.typed{font-family:"Courier Prime",ui-monospace,monospace}
+.mut{color:var(--mut)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]||{}).textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="correctif-mobile-barometre27-v2">
+#evolution .panel, #sondages .panel, #jeux .game { min-width:0; max-width:100%; }
+#traj, #ptl { display:block; width:100%; max-width:100%; flex:none; }
+#jeux .games {grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));}
+#jeux .viz {display:block;width:100%;max-width:100%;flex:0 0 auto;}
+@media (max-width:700px) {
+  #evolution .grid2, #jeux .games, #sondages .pcards {grid-template-columns:minmax(0,1fr);}
+  #jeux .game {padding:18px 14px;}
+  #jeux #ti-strip {height:72px;min-height:72px;}
+  #jeux #ve-svg {height:108px;min-height:108px;}
+  #jeux .viz[viewBox="0 0 320 52"] {height:62px;min-height:62px;}
+  #jeux .answer, #sondages .plabel, #sondages .phead {overflow-wrap:anywhere;}
+  #jeux .cmp .l {grid-template-columns:minmax(0,100px) minmax(0,1fr) 56px;}
+  #sondages .ptools, #sondages #pchips {width:100%;max-width:100%;}
+  #sondages .pcard {padding:14px;min-width:0;}
+  #sondages .pq select {max-width:100%;}
+  #sondages .pnew {white-space:normal;}
+  #sondages .polls td {white-space:normal;overflow-wrap:anywhere;}
+  #sondages .pbar {flex:none;min-height:18px;}
+  #traj {height:340px;min-height:340px;}
+  #ptl {min-height:64px;}
+}
+</style>
+<style id="b27-polls-mobile-v4">
+#sondages .polls-mobile-hint{display:none}
+@media (max-width:700px){
+  #sondages #pbody{min-width:0;max-width:100%}
+  #sondages .polls-mobile-hint{display:block;margin:0 0 8px;font-size:13px;color:var(--mut);font-weight:600}
+  #sondages .polls-scroll{padding:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;isolation:isolate}
+  #sondages .polls.stack{display:table;width:100%;min-width:850px;table-layout:auto;border-collapse:separate;border-spacing:0;font-size:13px}
+  #sondages .polls.stack thead{display:table-header-group}
+  #sondages .polls.stack tbody{display:table-row-group}
+  #sondages .polls.stack tr{display:table-row;padding:0}
+  #sondages .polls.stack th,#sondages .polls.stack td{display:table-cell;padding:10px 8px;border:0;border-bottom:1px solid var(--line);white-space:nowrap;overflow-wrap:normal;vertical-align:middle;text-align:right;font-variant-numeric:tabular-nums;background:var(--paper)}
+  #sondages .polls.stack td::before{content:none;display:none}
+  #sondages .polls.stack td:empty{display:table-cell}
+  #sondages .polls.stack th{background:var(--tint);font-size:12px;font-weight:700;color:var(--mut)}
+  #sondages .polls.stack tbody tr:nth-child(even) td{background:var(--tint)}
+  #sondages .polls.stack th:nth-child(-n+3),#sondages .polls.stack td:nth-child(-n+3){text-align:left}
+  #sondages .polls.stack th:first-child,#sondages .polls.stack td:first-child{position:-webkit-sticky;position:sticky;left:0;z-index:2;min-width:108px;max-width:132px;white-space:normal;overflow-wrap:break-word;border-right:1px solid var(--line);box-shadow:3px 0 4px rgba(0,0,0,.06);font-weight:700}
+  #sondages .polls.stack thead th:first-child{z-index:3}
+  #sondages .polls.stack th:nth-child(3),#sondages .polls.stack td:nth-child(3){min-width:142px;max-width:180px;white-space:normal;overflow-wrap:break-word}
+  #sondages .polls.stack td.typed{font-size:14px;font-weight:700}
+  #sondages .polls.stack tbody tr:last-child td{border-bottom:0}
+}
+</style>
+<style id="b27-menu-mobile-v5">
+header.top .b27-menu-toggle{display:none}
+@media (max-width:900px){
+  body header.top .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;min-height:60px}
+  header.top .brand{font-size:20px;flex:none;white-space:nowrap}
+  header.top nav#b27-sections{flex:0 0 100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible;max-width:100%;-webkit-mask-image:none;mask-image:none;justify-content:stretch}
+  header.top nav#b27-sections a{display:flex;align-items:center;min-height:44px;padding:9px 10px;white-space:normal;line-height:1.3;font-size:14px;overflow-wrap:break-word;border-radius:8px}
+  header.top[data-menu-ready] .b27-menu-toggle{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+  header.top[data-menu-ready] nav#b27-sections{display:none;position:absolute;top:100%;left:0;right:0;width:100%;padding:10px 16px 14px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.15);max-height:calc(100vh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  header.top[data-menu-ready][data-menu-open] nav#b27-sections{display:grid}
+  header.top .b27-menu-icon{position:relative;width:18px;height:14px;display:inline-block;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+  header.top .b27-menu-icon::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid currentColor}
+  header.top[data-menu-open] .b27-menu-icon{border-color:transparent}
+  header.top[data-menu-open] .b27-menu-icon::before,header.top[data-menu-open] .b27-menu-icon::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid currentColor;transform:rotate(45deg)}
+  header.top[data-menu-open] .b27-menu-icon::after{transform:rotate(-45deg)}
+  header.top nav#b27-sections a:active,header.top nav#b27-sections a[aria-current="location"]{background:var(--tint);color:var(--blue)}
+}
+@media (max-width:340px){header.top .brand{font-size:18px}header.top nav#b27-sections a{padding:8px 6px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<style>
+.tri{height:8px;background:linear-gradient(90deg,#2347a5 0 33.3%,#fff 33.3% 66.6%,#d7263d 66.6%)}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--blue);text-decoration:none}
+.brand span{color:var(--red)}
+nav.scroll{display:flex;gap:4px;flex:1;justify-content:flex-end}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--tint)}
+@media(max-width:700px){header.top .wrap{flex-wrap:nowrap;gap:10px;padding-block:6px}.brand{font-size:17px;flex:none}nav.scroll{justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}nav a{padding:10px 9px;font-size:14px}}
+</style>
+<div class="tri"></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="#accueil">Baromètre <span>27</span></a>
+<button type="button" class="b27-menu-toggle" aria-controls="b27-sections" aria-expanded="false"><span>Menu</span><span class="b27-menu-icon" aria-hidden="true"></span></button>
+<nav class="scroll" id="b27-sections" aria-label="Sections">
+<a href="#scores">1er tour</a><a href="#t2">2nd tour</a><a href="#evolution">Évolution</a><a href="#droite">Qui se présente ?</a><a href="#sondages">Tous les sondages</a><a href="#projection">Projection</a><a href="#jeux">Jouer</a><a href="#pourquoi">Pourquoi ce site</a><a href="methode.html">Méthodologie</a>
+</nav>
+</div></header>
+<script id="b27-menu-mobile-v5-js">
+(function(){
+  var header=document.querySelector('header.top');
+  var button=header && header.querySelector('.b27-menu-toggle');
+  var nav=document.getElementById('b27-sections');
+  if(!button || !nav) return;
+  function isOpen(){return header.hasAttribute('data-menu-open');}
+  function setOpen(open,focus){
+    if(open){header.setAttribute('data-menu-open','');}else{header.removeAttribute('data-menu-open');}
+    button.setAttribute('aria-expanded',open?'true':'false');
+    button.querySelector('span').textContent=open?'Fermer':'Menu';
+    if(focus) button.focus();
+  }
+  function current(){
+    var hash=location.hash;var links=nav.querySelectorAll('a');
+    for(var i=0;i<links.length;i++){
+      if(hash && links[i].getAttribute('href')===hash) links[i].setAttribute('aria-current','location');
+      else links[i].removeAttribute('aria-current');
+    }
+  }
+  button.addEventListener('click',function(){setOpen(!isOpen(),false);});
+  nav.addEventListener('click',function(e){
+    var target=e.target;
+    while(target && target!==nav){if(target.tagName==='A'){setOpen(false,false);break;}target=target.parentNode;}
+  });
+  document.addEventListener('click',function(e){if(isOpen()&&!header.contains(e.target))setOpen(false,false);});
+  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&isOpen())setOpen(false,true);});
+  window.addEventListener('hashchange',function(){setOpen(false,false);current();});
+  var mq=window.matchMedia('(max-width:900px)');
+  function resized(){setOpen(false,false);}
+  if(mq.addEventListener)mq.addEventListener('change',resized);else if(mq.addListener)mq.addListener(resized);
+  current();header.setAttribute('data-menu-ready','');
+})();
+</script>
+
+
+<style>
+#accueil{background:var(--blue);color:#fff;padding:44px 0 52px;background-image:repeating-radial-gradient(circle at 15% 25%,transparent 0 14px,rgba(255,255,255,.05) 14px 15px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{display:inline-block;background:#fff;color:#d7263d;padding:0 .14em;border-radius:.12em;transform:rotate(-3deg);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero .tag{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin:14px 0 22px;max-width:30ch}
+.promise{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.promise li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+.promise b{display:grid;place-items:center;width:34px;height:34px;border:2px solid #fff;border-radius:50%;font-family:Archivo,sans-serif}
+.dates{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.dates div{border:2px solid rgba(255,255,255,.7);border-radius:8px;padding:8px 14px;font-size:13px}
+.dates .typed{display:block;font-size:24px;font-weight:700}
+.card{background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28);padding:24px 26px;background-image:repeating-linear-gradient(135deg,transparent 0 10px,light-dark(rgba(35,71,165,.03),rgba(143,169,255,.04)) 10px 11px)}
+.kicker{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.card h2{font-size:clamp(24px,3vw,30px)}
+.card .sub{margin:6px 0 14px;color:var(--mut);font-size:15px}
+.scores{display:grid;gap:12px}
+.sc{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px;gap:4px 12px;align-items:center}
+.sc .n{font-weight:700}
+.sc .bar{height:26px;background:var(--tint);border-radius:6px;overflow:hidden}
+.sc .bar i{display:block;height:100%;border-radius:6px}
+.sc .v{font-family:"Courier Prime",monospace;font-weight:700;font-size:22px;text-align:right;white-space:nowrap}
+.sc .m{grid-column:2/-1;font-size:12px;color:var(--mut);margin-top:-2px}
+@media(max-width:480px){.sc{grid-template-columns:minmax(0,1fr) 92px}.sc .bar{grid-column:1/-1;grid-row:2}.sc .m{grid-column:1/-1}}
+.card .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut)}
+@media(max-width:600px){#accueil{padding:26px 0 34px}.hero{gap:22px}.hero .tag{margin:10px 0 14px}.promise{gap:6px}.promise li{grid-template-columns:28px minmax(0,1fr);align-items:center}.promise b{width:28px;height:28px;font-size:13px}.promise .long{display:none}.dates{margin-top:14px;flex-wrap:nowrap}.dates div{flex:1;padding:6px 10px}.dates .typed{font-size:20px}.card{padding:18px 16px}.kicker{font-size:11px}.card .foot{gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.9fr)}}
+.card .foot b{display:block;font-family:"Courier Prime",monospace;font-size:15px;color:var(--ink)}
+</style>
+<section id="accueil"><div class="wrap hero">
+<div>
+<h1>Baromètre <span>27</span></h1>
+<p class="tag">Tous les sondages de la présidentielle 2027, réunis en un seul chiffre fiable.</p>
+<ul class="promise">
+<li><b>1</b><span><strong>Tous les sondages.</strong><span class="long"> Chaque semaine, un nouveau sondage fait les gros titres et contredit le précédent. Ici, ils sont tous pris en compte ensemble.</span></span></li>
+<li><b>2</b><span><strong>Corrigés.</strong><span class="long"> Chaque institut a ses habitudes : certains voient un candidat un peu plus haut, d'autres un peu plus bas. On corrige ces écarts.</span></span></li>
+<li><b>3</b><span><strong>Indépendant et transparent.</strong><span class="long"> Aucun parti, aucun média, aucun institut derrière. La méthode et toutes les données sont publiques.</span></span></li>
+</ul>
+<div class="dates" id="dates"></div>
+</div>
+
+<div class="card" id="scores">
+<div class="kicker"><span class="typed">BAROMÈTRE 27 · 1ER TOUR</span><span id="k-maj">—</span></div>
+<h2>Les scores du 1er tour aujourd'hui</h2>
+<p class="sub">Moyenne corrigée de tous les sondages, avec les quatre candidats de droite et du centre en lice.</p>
+<div class="scores" id="sc-list"></div>
+<div class="foot"><div>Dernier sondage<b id="f-last">—</b></div><div>Enquêtes<b id="f-n">—</b></div><div>Carte de jeux<b id="f-stamps">0/6</b></div></div>
+</div>
+</div></section>
+
+<style>
+.band{padding:56px 0;border-bottom:1px solid var(--line)}
+.band .head{margin-bottom:22px}
+.band .head p{margin:8px 0 0;max-width:70ch;color:var(--mut)}
+.panel{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.duels{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.duel h3{font-size:18px}
+.split{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:10px 0 6px;position:relative;border:1.5px solid var(--ink)}
+.split div{display:flex;align-items:center;padding:0 10px;font-family:"Courier Prime",monospace;font-weight:700;font-size:18px;color:#fff;white-space:nowrap}
+.split div+div{justify-content:flex-end;flex:1}
+.split::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.duel p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+@media(max-width:600px){.band{padding:38px 0}.duels{gap:10px}.duel{padding:14px 16px}.split{height:34px;margin:8px 0 4px}.split div{font-size:16px}.duel p{font-size:13px}}
+</style>
+<section class="band" id="t2"><div class="wrap">
+<div class="head"><h2>Second tour&nbsp;: les scores des face-à-face</h2>
+<p>Ce que donneraient les duels contre Marine Le Pen si le second tour avait lieu aujourd'hui. Moyenne corrigée des sondages qui ont testé chaque duel.</p></div>
+<div class="duels" id="duels"></div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+@media(max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#traj{width:100%;height:340px;display:block}
+.moves{display:grid;gap:10px}
+.mv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.up{color:var(--ok);font-weight:700}.down{color:var(--red);font-weight:700}
+</style>
+<section class="band" id="evolution"><div class="wrap">
+<div class="head"><h2 id="ev-title">L'évolution depuis septembre</h2>
+<p>Les scores du 1er tour semaine après semaine. La zone colorée autour de chaque courbe, c'est la marge d'erreur.</p></div>
+<div class="grid2">
+<div class="panel"><svg id="traj" role="img" aria-label="Évolution des scores du premier tour"></svg></div>
+<div class="panel"><h3 style="font-size:19px;margin-bottom:12px">Qui monte, qui baisse</h3><div class="moves" id="moves"></div></div>
+</div>
+</div></section>
+
+<style>
+.scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+@media(max-width:600px){.scen{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px;margin-inline:-20px;padding-inline:20px}.scen .scn{flex:0 0 82%;scroll-snap-align:center}.scen-hint{display:block!important}}
+.scn h3{font-size:18px;margin-bottom:10px}
+.l{display:grid;grid-template-columns:96px minmax(0,1fr) 62px;gap:6px 8px;align-items:center;font-size:14px;margin-top:6px}
+.track{height:14px;background:var(--tint);border-radius:7px;overflow:hidden}
+.fill{height:100%;border-radius:7px}
+.num{font-family:"Courier Prime",monospace;font-weight:700;text-align:right;white-space:nowrap}
+</style>
+<section class="band" id="droite"><div class="wrap">
+<div class="head"><h2>Les scores changent selon qui se présente à droite</h2>
+<p>Lisnard, Philippe, Attal et Retailleau ne seront peut-être pas tous candidats. Les instituts testent plusieurs cas : voici les scores dans chacun.</p></div>
+<p class="scen-hint mut" style="display:none;font-size:13px;margin:0 0 8px">Faites défiler les cas →</p><div class="scen" id="scen"></div>
+</div></section>
+
+<style>
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+@media(max-width:700px){.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pstats div{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-size:13px;color:var(--mut)}
+.pstats b{display:block;font-family:Archivo,sans-serif;font-size:clamp(22px,5.5vw,30px);color:var(--ink);line-height:1.1}
+.ptl h3{font-size:17px;margin-bottom:6px}
+#ptl{width:100%;display:block;height:auto}
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 14px}
+.pchip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;cursor:pointer;font-size:15px}
+.pchip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pview{margin-left:auto}
+@media(max-width:600px){.ptools{flex-wrap:nowrap;align-items:flex-start;flex-direction:column}#pchips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:4px}.pchip{flex:none}.pview{margin-left:0}.pq{padding:10px 12px}.pcard{padding:14px}}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.pcard{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:11px}
+.phead{display:flex;gap:12px;align-items:center}
+.pbadge{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800;font-size:15px;transform:rotate(-8deg)}
+.phead b{display:block;font-size:17px;line-height:1.2}
+.phead span{font-size:13px;color:var(--mut)}
+.pnew{flex:none;white-space:nowrap;margin-left:auto;align-self:flex-start;font-family:"Courier Prime",monospace;font-size:11px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:1px 6px}
+.plabel{font-size:13px;color:var(--mut)}
+.pbar{display:flex;height:18px;border-radius:5px;overflow:hidden;background:var(--tint)}
+.pbar i{display:block;height:100%;border-right:1.5px solid var(--paper)}
+.pvals{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.pvals span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pvals s{width:10px;height:10px;border-radius:50%;display:inline-block;text-decoration:none}
+.pvals b{font-family:"Courier Prime",monospace}
+.pcard details{border-top:1px dashed var(--line);padding-top:4px}
+.pcard summary{min-height:40px;display:flex;align-items:center;font-size:14px;color:var(--blue);font-weight:700;cursor:pointer}
+.palt{display:grid;gap:12px;margin:4px 0 6px}
+.polls{width:100%;border-collapse:collapse;font-size:14px}
+.polls th,.polls td{padding:8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.polls th:nth-child(-n+3),.polls td:nth-child(-n+3){text-align:left}
+.polls thead th{font-size:12px;color:var(--mut)}
+.pq{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:18px 0 0;font-weight:600}
+.pq select,.pq input{min-height:44px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-size:16px;font-weight:600}
+.pq input{width:5.5em;font-family:"Courier Prime",monospace}
+.pq [hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pq-res{margin:12px 0 0}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:16px}
+.pager .btn{min-width:44px;padding:8px 12px}
+</style>
+<section class="band" id="sondages"><div class="wrap">
+<div class="head"><h2>Tous les sondages depuis septembre 2026</h2>
+<p>Chaque carte est une enquête. Un institut teste souvent plusieurs listes de candidats : la plus complète est affichée, les autres se déplient. ✱ : taille d'échantillon non publiée, estimée.</p></div>
+<div class="pstats" id="pstats"></div>
+<div class="panel ptl"><h3>Qui a sondé, et quand</h3><svg id="ptl" role="img" aria-label="Calendrier des enquêtes par institut"></svg></div>
+<form class="pq" id="pq" role="search" aria-label="Rechercher dans les sondages">
+<span>Chercher les sondages où</span>
+<label class="sr" for="pq-c">Candidat</label><select id="pq-c"></select>
+<label class="sr" for="pq-o">Condition</label><select id="pq-o"><option value="top">arrive en tête</option><option value="ge">fait au moins</option><option value="lt">fait moins de</option></select>
+<span id="pq-vw" hidden><label class="sr" for="pq-v">Seuil en pourcentage</label><input id="pq-v" type="text" inputmode="decimal" autocomplete="off" value="20"> %</span>
+<button class="btn" type="button" id="pq-x" hidden>Effacer</button>
+</form>
+<p id="pq-res" class="answer" aria-live="polite" hidden></p>
+<div class="ptools"><div class="chips" id="pchips" role="group" aria-label="Filtrer par institut"></div><button class="btn pview" id="pview" type="button">Vue tableau</button></div>
+<p id="pcount" class="mut" aria-live="polite" style="margin:0 0 10px;font-size:14px"></p>
+<div id="pbody"></div>
+<nav class="pager" id="pager" aria-label="Pagination des sondages"></nav>
+</div></section>
+<style>
+#projection{background:#f7f9fe;background:light-dark(#f7f9fe,#111d44)}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start}
+@media(max-width:880px){.pj{grid-template-columns:minmax(0,1fr)}}
+.pj h3{font-size:20px;margin-bottom:12px}
+.g100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:440px}
+.g100 i{display:block;padding-top:100%;border-radius:5px;background:var(--line)}
+@supports (aspect-ratio:1){.g100 i{padding-top:0;aspect-ratio:1}}
+.g100.anim i{transform:scale(.4);opacity:0;transition:transform .35s,opacity .35s}
+.g100.anim.go i{transform:none;opacity:1}
+.pjsum{margin:14px 0 0;font-size:17px}
+.pjsum b{font-family:Archivo,sans-serif}
+.pjrow{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:15px;margin-top:8px}
+.pjrow .num{font-family:"Courier Prime",monospace;font-weight:700;text-align:right;white-space:nowrap}
+.pjduel{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
+.pjduel:last-child{border-bottom:0}
+.pjduel span{min-width:0}
+.pjduel b{flex:none;font-family:"Courier Prime",monospace;white-space:nowrap}
+.pjduel s{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;text-decoration:none}
+#projection .lesson{margin-top:18px;max-width:80ch}
+</style>
+<section class="band" id="projection"><div class="wrap">
+<div class="head"><h2>Projection&nbsp;: si l'élection se jouait 100 fois</h2>
+<p>À partir des sondages d'aujourd'hui, le modèle rejoue la campagne des milliers de fois, avec les surprises que les sondages ont connues en 2017 et 2022. Voici le résultat, ramené à 100 campagnes.</p></div>
+<div class="pj">
+<div class="panel"><h3>Qui gagnerait&nbsp;?</h3><div class="g100" id="pj-grid" role="img"></div><div class="pvals" id="pj-leg" style="margin-top:12px"></div><p class="pjsum" id="pj-sum"></p></div>
+<div style="display:grid;gap:18px">
+<div class="panel"><h3>Qui irait au second tour, sur 100&nbsp;?</h3><div id="pj-q"></div></div>
+<div class="panel"><h3>Les duels les plus fréquents, sur 100</h3><div id="pj-d"></div></div>
+</div>
+</div>
+<div class="lesson"><strong>Ce n'est pas une prédiction.</strong> C'est ce que donnent les sondages d'aujourd'hui, en tenant compte des erreurs qu'ils ont faites par le passé et des candidatures encore incertaines. La projection se recalcule chaque jour. <a href="methode.html#marge">Comment est-elle calculée ?</a></div>
+</div></section>
+
+<style>
+#jeux{background:var(--tint)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+@media(max-width:400px){.games{grid-template-columns:minmax(0,1fr)}}
+.game{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:22px;position:relative;display:flex;flex-direction:column;gap:12px}
+.game h3{font-size:22px;padding-right:70px}
+@media(max-width:600px){.game{padding:18px 16px;gap:10px}.game h3{font-size:20px}.seal{width:52px;height:52px;top:12px;right:12px}.ltag{margin-right:60px}}
+.game .q{margin:0}
+.ltag{align-self:flex-start;font-family:"Courier Prime",monospace;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--red);border:1.5px solid var(--red);border-radius:4px;padding:2px 8px;margin-right:70px}
+.seal{position:absolute;top:14px;right:14px;width:60px;height:60px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--mut);text-align:center;line-height:1.1}
+.seal.on{border:3px solid var(--stamp);color:var(--stamp);font-family:Archivo,sans-serif;font-weight:800;transform:rotate(-12deg)}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.answer{background:var(--tint);border-radius:12px;padding:14px;font-size:16px}
+.answer:empty{display:none}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:21px;line-height:1.2;color:var(--blue);display:block;margin:6px 0 2px}
+.lesson{border-left:4px solid var(--red);background:#fff3f4;background:light-dark(#fff3f4,#3a1a2a);padding:12px 14px;border-radius:0 10px 10px 0;font-size:15px}
+.lesson[hidden]{display:none}
+.lesson strong{color:var(--red)}
+input[type=range]{width:100%;accent-color:var(--blue);height:34px}
+.ok{color:var(--ok);font-weight:700}.ko{color:var(--red);font-weight:700}
+.crowd{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.crowd i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .3s}
+.viz{width:100%;height:auto;display:block;overflow:visible}
+.une{border:2px solid var(--ink);padding:12px 14px;background:#fbf8f1;background:light-dark(#fbf8f1,#1b2547)}
+.une small{display:block;font-family:"Courier Prime",monospace;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);margin-bottom:6px;padding-bottom:4px}
+.une b{font-family:Archivo,sans-serif;font-size:22px;text-transform:uppercase;line-height:1.1;display:block}
+.cmp{display:grid;gap:6px}
+.cmp .l{grid-template-columns:120px minmax(0,1fr) 62px}
+</style>
+<section class="band" id="jeux"><div class="wrap">
+<div class="head"><h2>Six jeux pour comprendre l'incertitude des sondages</h2>
+<p>Un sondage n'est jamais exact. Pourquoi ? De combien peut-il se tromper ? Comment s'en protéger ? Chaque jeu vous apprend un réflexe, avec les vrais chiffres de la présidentielle. Un jeu terminé, c'est un tampon sur votre carte.</p></div>
+<div class="games">
+
+<article class="game">
+<div class="seal" data-g="tirage">à jouer</div>
+<span class="ltag">Leçon 1 · Le hasard</span>
+<h3>Faites votre propre sondage</h3>
+<p class="q" id="ti-q"></p>
+<div class="chips" id="ti-btn"></div>
+<div class="crowd" id="ti-crowd" aria-hidden="true"></div>
+<svg class="viz" id="ti-strip" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Résultats de vos sondages"></svg>
+<div class="answer" id="ti-out" aria-live="polite"></div>
+<div class="lesson" id="ti-les" hidden></div>
+</article>
+
+<article class="game">
+<div class="seal" data-g="verite">à jouer</div>
+<span class="ltag">Leçon 2 · La moyenne</span>
+<h3>Où est le vrai score&nbsp;?</h3>
+<p class="q" id="ve-q"></p>
+<svg class="viz" id="ve-svg" width="320" height="96" viewBox="0 0 320 96" role="img" aria-label="Les sondages de chaque institut"></svg>
+<label for="ve-r" class="mut" style="font-size:14px">Votre estimation : <b class="typed" id="ve-v"></b></label>
+<input type="range" id="ve-r" step="0.1">
+<div class="chips"><button class="btn pri" id="ve-ok" type="button">Valider</button><button class="btn" id="ve-next" type="button" disabled>Suivant</button></div>
+<div class="answer" id="ve-out" aria-live="polite"></div>
+<div class="lesson" id="ve-les" hidden></div>
+</article>
+
+<article class="game">
+<div class="seal" data-g="maison">à jouer</div>
+<span class="ltag">Leçon 3 · Le biais des instituts</span>
+<h3>Démasquez l'institut</h3>
+<p class="q" id="ma-q"></p>
+<div class="chips" id="ma-btn" role="group" aria-label="Votre réponse"></div>
+<div class="answer" id="ma-out" aria-live="polite"></div>
+<div class="lesson" id="ma-les" hidden></div>
+</article>
+
+<article class="game">
+<div class="seal" data-g="bruit">à jouer</div>
+<span class="ltag">Leçon 4 · Le bruit</span>
+<h3>Bruit ou vraie tendance&nbsp;?</h3>
+<p class="q" id="br-n"></p>
+<div class="une" id="br-une"></div>
+<div class="chips" id="br-btn" role="group" aria-label="Votre réponse"></div>
+<div class="answer" id="br-out" aria-live="polite"></div>
+<div class="lesson" id="br-les" hidden></div>
+</article>
+
+<article class="game">
+<div class="seal" data-g="qui">à jouer</div>
+<span class="ltag">Leçon 5 · Les candidatures</span>
+<h3>Qui se présente&nbsp;?</h3>
+<p class="q">Personne ne sait encore qui sera candidat à droite et au centre. Retirez ou remettez des candidats et regardez les scores bouger.</p>
+<div class="chips" id="qui-btn" role="group" aria-label="Candidats de droite et du centre"></div>
+<div id="qui-out" style="display:grid;gap:4px"></div>
+<div class="lesson" id="qui-les" hidden></div>
+</article>
+
+<article class="game">
+<div class="seal" data-g="h2022">à jouer</div>
+<span class="ltag">Leçon 6 · Le temps</span>
+<h3>Le défi 2022</h3>
+<p class="q" id="hi-q"></p>
+<label for="hi-r" class="mut" style="font-size:14px">Votre réponse : <b class="typed" id="hi-v"></b></label>
+<input type="range" id="hi-r" min="0" max="40" step="0.5">
+<div class="chips"><button class="btn pri" id="hi-ok" type="button">Valider</button><button class="btn" id="hi-next" type="button" disabled>Suivant</button></div>
+<div class="answer" id="hi-out" aria-live="polite"></div>
+<div class="lesson" id="hi-les" hidden></div>
+</article>
+
+</div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.why b{display:block;font-family:Archivo,sans-serif;font-size:19px;margin-bottom:6px}
+.why p{margin:0;color:var(--mut)}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mut)}
+footer .wrap{display:grid;gap:8px}
+footer a{color:var(--blue)}
+</style>
+<section class="band" id="pourquoi"><div class="wrap">
+<div class="head"><h2>Pourquoi Baromètre 27&nbsp;?</h2>
+<p>Un sondage isolé, c'est une photo floue : il peut se tromper de quelques points, et chaque institut a sa façon de faire. Mis ensemble, les sondages donnent une image bien plus nette. Baromètre 27 fait ce travail, en toute transparence.</p></div>
+<div class="why">
+<div class="panel"><b>Ne plus se faire balader</b><p>« Untel s'envole », « untel s'effondre »… Un seul sondage peut surprendre. La moyenne de tous les sondages montre les vraies tendances.</p></div>
+<div class="panel"><b>Comparer ce qui est comparable</b><p>Les instituts ne testent pas toujours les mêmes candidats. Le baromètre tient compte de qui figure dans chaque liste testée.</p></div>
+<div class="panel"><b>Tout vérifier</b><p>Toutes les données sont listées ci-dessus, la méthode est publique et chaque mise à jour est archivée. Si le baromètre se trompe, on pourra voir où.</p></div>
+</div>
+<p style="margin-top:18px"><a class="btn pri" href="methode.html" style="display:inline-flex;align-items:center;text-decoration:none">Lire la méthodologie complète →</a></p>
+</div></section>
+<footer><div class="wrap">
+<div id="legal">Modèle réalisé à partir des sondages publiés (notices des instituts, presse). Conformément à la loi n° 77-808 du 19 juillet 1977, aucune mise à jour n'est publiée la veille ni le jour de chaque tour.</div>
+<div>Données : notices des instituts, presse, Wikipédia. Document non officiel, sans lien avec l'administration. · <a href="mentions-legales.html">Mentions légales et confidentialité</a></div>
+</div></footer>
+
+<div id="err" role="alert" style="display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:50;background:#fff3f4;color:#8a1222;border:2px solid #d7263d;border-radius:10px;padding:10px 12px;font:13px/1.4 ui-monospace,monospace"></div>
+<script>addEventListener('error',function(e){var b=document.getElementById('err');if(!b)return;b.style.display='block';b.textContent='Erreur d\u2019affichage : '+e.message+' (ligne '+e.lineno+')';});</script>
+<script id="b27-compat-v2">
+(function () {
+  if (!Array.prototype.flatMap) Object.defineProperty(Array.prototype, 'flatMap', {
+    configurable:true, writable:true, value:function (fn, ctx) {
+      var out=[]; this.forEach(function (v,i,a) {var x=fn.call(ctx,v,i,a); if(Array.isArray(x)) out=out.concat(x); else out.push(x);}); return out;
+    }
+  });
+  if (!Object.fromEntries) Object.fromEntries=function (entries) {var o={}; for(var i=0;i<entries.length;i++) Object.defineProperty(o,entries[i][0],{value:entries[i][1],writable:true,enumerable:true,configurable:true});return o;};
+})();
+</script>
+<script src="data/resultats.js"></script>
+<script>
+(function () {
+"use strict";
+/* b27-safari-scope-v3 */
+const D = window.BAROMETRE;
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr = n => (Math.round(n * 10) / 10).toLocaleString('fr-FR');
+const fmtDate = s => { const [y, m, d] = s.slice(0, 10).split('-'); return `${d}/${m}/${y}`; };
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const longDate = s => { const [y, m, d] = s.slice(0, 10).split('-').map(Number); return `${d === 1 ? '1er' : d} ${MOIS[m - 1]} ${y}`; };
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const C = D.candidats, name = k => C[k].nom, col = k => C[k].couleur;
+const ink = h => { const n = parseInt(h.slice(1), 16), L = (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; return L > 0.5 ? '#14213d' : '#ffffff'; };
+const deep = h => ink(h) === '#ffffff' ? h : '#' + [16, 8, 0].map(b => Math.round((parseInt(h.slice(1), 16) >> b & 255) * 0.62).toString(16).padStart(2, '0')).join('');
+const SHORT = { LP: 'Le Pen', OT: 'Autres' };
+const short = k => SHORT[k] || C[k].nom.split(' ').slice(-1)[0];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- tampons ---------- */
+const GAMES = ['tirage', 'verite', 'maison', 'bruit', 'qui', 'h2022'];
+let stamps = {};
+try { stamps = JSON.parse(localStorage.getItem('b27-jeux') || '{}'); } catch (e) {}
+function stamp(g) { if (stamps[g]) return; stamps[g] = 1; try { localStorage.setItem('b27-jeux', JSON.stringify(stamps)); } catch (e) {} renderStamps(); }
+function renderStamps() {
+  const n = GAMES.filter(g => stamps[g]).length;
+  $('#f-stamps').textContent = n === 6 ? 'complète !' : `${n}/6`;
+  document.querySelectorAll('.seal').forEach(s => { const on = !!stamps[s.dataset.g]; s.classList.toggle('on', on); s.textContent = on ? 'VALIDÉ' : 'à jouer'; });
+}
+
+/* ---------- accueil ---------- */
+const j1 = Math.max(0, Math.round((parseD(D.calendrier.t1) - today()) / 864e5)), j2 = Math.max(0, Math.round((parseD(D.calendrier.t2) - today()) / 864e5));
+$('#dates').innerHTML = `<div>1er tour · ${longDate(D.calendrier.t1)}<span class="typed">J-${j1}</span></div><div>2nd tour · ${longDate(D.calendrier.t2)}<span class="typed">J-${j2}</span></div>`;
+$('#k-maj').textContent = 'Mis à jour le ' + fmtDate(D.meta.maj);
+$('#f-last').textContent = fmtDate(D.meta.dernier_sondage);
+$('#f-n').textContent = D.meta.n_sondages_t1;
+const top = [...D.actuel].filter(a => a.code !== 'OT').sort((a, b) => b.moy - a.moy);
+$('#sc-list').innerHTML = top.map(a => `<div class="sc"><span class="n">${esc(name(a.code))}</span><div class="bar"><i style="width:${a.moy / 35 * 100}%;background:${col(a.code)}"></i></div><span class="v">${fr(a.moy)} %</span><span class="m">marge : ${fr(a.lo)} à ${fr(a.hi)} %</span></div>`).join('');
+
+/* ---------- second tour ---------- */
+$('#duels').innerHTML = D.duels.map(d => { const win = d.moy >= 50;
+  return `<div class="panel duel"><h3>${esc(short(d.code))} contre Le Pen</h3>
+<div class="split"><div style="width:${d.moy}%;background:${col(d.code)};color:${ink(col(d.code))}">${fr(d.moy)} %</div><div style="background:${col('LP')};color:${ink(col('LP'))}">${fr(100 - d.moy)} %</div></div>
+<p><b>${win ? esc(short(d.code)) + ' l’emporterait de justesse' : 'Le Pen l’emporterait'}.</b> D'après ${d.n} sondage${d.n > 1 ? 's' : ''}, le dernier le ${fmtDate(d.dernier)}.</p></div>`; }).join('');
+
+/* ---------- évolution ---------- */
+const S = D.trajectoires.series, nW = D.trajectoires.semaines.length;
+const moves = top.map(a => ({ k: a.code, now: S[a.code].moy[nW - 1], d: S[a.code].moy[nW - 1] - S[a.code].moy[Math.max(0, nW - 5)] })).sort((a, b) => b.d - a.d);
+$('#ev-title').textContent = `${short(moves[0].k)} en forte hausse, ${short(moves[moves.length - 1].k)} en recul`;
+$('#moves').innerHTML = moves.map(m => `<div class="mv"><span>${esc(name(m.k))}</span><span class="${m.d > 0.3 ? 'up' : m.d < -0.3 ? 'down' : 'mut'}">${m.d > 0 ? '+' : ''}${fr(m.d)} pt${Math.abs(m.d) >= 2 ? 's' : ''}</span></div>`).join('') + `<p class="mut" style="font-size:13px;margin:4px 0 0">Sur les quatre dernières semaines.</p>`;
+function drawTraj() {
+  const svg = document.getElementById('traj');
+  if (!svg) return;
+  const W = Math.max(220, Math.round(svg.getBoundingClientRect().width) || 640), H = 340, L = 30, R = W < 480 ? 100 : 118, T = 10, B = 26, ymax = 40;
+  const x = i => L + (W - L - R) * i / Math.max(nW - 1, 1), y = v => T + (H - T - B) * (1 - v / ymax);
+  let g = '';
+  for (let v = 0; v <= ymax; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" style="fill:var(--mut)">${v}</text>`;
+  const stepX = Math.max(1, Math.ceil(56 / ((W - L - R) / Math.max(nW - 1, 1)))); D.trajectoires.semaines.forEach((s, i) => { if ((nW - 1 - i) % stepX === 0) g += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${fmtDate(s).slice(0, 5)}</text>`; });
+  const labels = [];
+  top.forEach(a => { const k = a.code, s = S[k];
+    g += `<polygon points="${s.hi.map((v, i) => `${x(i)},${y(v)}`).concat(s.lo.map((v, i) => `${x(i)},${y(v)}`).reverse()).join(' ')}" fill="${col(k)}" opacity=".16"/><polyline points="${s.moy.map((v, i) => `${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="${col(k)}" stroke-width="2.6"/>`;
+    labels.push({ k, y: y(s.moy[nW - 1]) }); });
+  labels.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
+  labels.forEach(l => g += `<text x="${W - R + 8}" y="${l.y + 4}" font-size="13" font-weight="700" fill="${deep(col(l.k))}">${esc(short(l.k))} ${fr(S[l.k].moy[nW - 1])}</text>`);
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+const watch = (el, fn) => {
+  let last = -1, pending = false;
+  const draw = () => { pending = false; const w = Math.round(el.getBoundingClientRect().width); if (w <= 0 || w === last) return; last = w; fn(); };
+  const schedule = () => { if (!pending) { pending = true; requestAnimationFrame(draw); } };
+  draw();
+  if (window.ResizeObserver) { try { const ro = new ResizeObserver(schedule); ro.observe(el.parentElement); } catch (e) { console.warn(e); } }
+  addEventListener('resize', schedule);
+  addEventListener('orientationchange', schedule);
+  addEventListener('pageshow', schedule);
+  schedule();
+};
+watch(document.getElementById('traj'), drawTraj);
+
+/* ---------- selon qui se présente ---------- */
+const SCN = { q4: 'Les quatre sont candidats', ph: 'Seuls Philippe et Lisnard restent', dl: 'Lisnard seul à droite et au centre', at: 'Seuls Attal et Lisnard restent', ep: 'Philippe seul à droite et au centre' };
+const scName = s => SCN[s.id] || s.nom;
+const sbars = (res, n = 5) => [...res].sort((a, b) => b.now - a.now).slice(0, n)
+  .map(r => `<div class="l"><span>${esc(short(r.code))}</span><div class="track"><div class="fill" style="width:${r.now / 40 * 100}%;background:${col(r.code)}"></div></div><span class="num">${fr(r.now)} %</span></div>`).join('');
+$('#scen').innerHTML = D.scenarios.map(s => `<div class="panel scn"><h3>${esc(scName(s))}</h3>${sbars(s.resultats)}</div>`).join('');
+
+const lesson = (id, html) => { const e = $(id); e.innerHTML = '<strong>À retenir.</strong> ' + html; e.hidden = false; };
+const pt = v => `${fr(v)} point${Math.abs(v) >= 2 ? 's' : ''}`;
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fr(Math.abs(v));
+
+/* ---------- jeu 1 : faites votre sondage (le hasard) ---------- */
+const TLP = top.find(a => a.code === 'LP').moy / 100;
+const SIZES = { 100: '#9db1e6', 1000: '#2347a5', 10000: '#14213d' };
+let tiHist = [];
+$('#ti-q').innerHTML = `Imaginons que <b>${fr(TLP * 100)} %</b> des électeurs veulent voter Le Pen. Vous tirez des gens au hasard et vous leur posez la question. Que va trouver votre sondage ?`;
+$('#ti-btn').innerHTML = [100, 1000, 10000].map(n => `<button class="btn" type="button" data-n="${n}">Interroger ${n.toLocaleString('fr-FR')} personnes</button>`).join('');
+$('#ti-crowd').innerHTML = '<i></i>'.repeat(100);
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+const poll = n => { if (n > 1000) return 100 * Math.min(1, Math.max(0, TLP + Math.sqrt(TLP * (1 - TLP) / n) * gauss())); let k = 0; for (let i = 0; i < n; i++) if (Math.random() < TLP) k++; return 100 * k / n; };
+const marg = n => 196 * Math.sqrt(TLP * (1 - TLP) / n);
+function drawStrip() {
+  const x = v => 10 + 300 * (v - 10) / 40; let g = '';
+  for (let v = 10; v <= 50; v += 10) g += `<line x1="${x(v)}" x2="${x(v)}" y1="38" y2="44" style="stroke:var(--mut)"/><text x="${x(v)}" y="58" text-anchor="middle" font-size="11" style="fill:var(--mut)">${v} %</text>`;
+  g += `<line x1="10" x2="310" y1="38" y2="38" style="stroke:var(--mut)"/><line x1="${x(TLP * 100)}" x2="${x(TLP * 100)}" y1="2" y2="38" style="stroke:var(--red)" stroke-width="2" stroke-dasharray="4 3"/><text x="${x(TLP * 100) + 4}" y="10" font-size="11" style="fill:var(--red)">vrai score</text>`;
+  tiHist.forEach((h, i) => g += `<circle cx="${x(h.r)}" cy="${30 - (i % 4) * 6}" r="4.5" fill="${SIZES[h.n]}" style="stroke:var(--paper)"/>`);
+  $('#ti-strip').innerHTML = g;
+}
+$('#ti-btn').addEventListener('click', e => {
+  const b = e.target.closest('[data-n]'); if (!b) return;
+  const n = +b.dataset.n, r = poll(n); tiHist.push({ n, r });
+  const dots = shuffle([...Array(100).keys()]), on = new Set(dots.slice(0, Math.round(r)));
+  $('#ti-crowd').querySelectorAll('i').forEach((d, i) => d.style.background = on.has(i) ? col('LP') : '');
+  drawStrip();
+  $('#ti-out').innerHTML = `Votre sondage auprès de ${n.toLocaleString('fr-FR')} personnes : <b>Le Pen ${fr(r)} %</b>. Écart avec le vrai score : ${pt(Math.abs(r - TLP * 100))}. <span class="mut">Recommencez : le résultat change à chaque fois.</span>`;
+  const sizes = new Set(tiHist.map(h => h.n));
+  if (tiHist.length >= 5 && sizes.size >= 2) {
+    lesson('#ti-les', `Un sondage interroge des gens tirés au hasard, donc il tombe rarement pile sur le vrai score. Avec 100 personnes, il peut se tromper de ${pt(marg(100))}. Avec 1 000, la taille d'un vrai sondage, de ${pt(marg(1000))} environ : c'est la <b>marge d'erreur</b>. Pour la réduire, il faudrait interroger beaucoup plus de monde… ou réunir beaucoup de sondages.`);
+    stamp('tirage');
+  }
+});
+drawStrip();
+
+/* ---------- jeu 2 : où est le vrai score (la moyenne) ---------- */
+const FULL = 'Lisnard + Philippe + Attal + Retailleau';
+const latest = {};
+D.sondages_recents.filter(p => p.configuration === FULL).forEach(p => { if (!latest[p.institut] || p.date > latest[p.institut].date) latest[p.institut] = p; });
+const LAST = Object.values(latest);
+const VE = shuffle(['LP', 'JLM', 'DL', 'RG', 'EP'].filter(k => LAST.filter(p => p.scores[k] != null).length >= 4)).slice(0, 3);
+let veI = 0, veScore = 0, veCur = null, veGap = 0;
+function veDraw(guess, reveal) {
+  const { k, pts, lo, hi } = veCur, x = v => 12 + 296 * (v - lo) / (hi - lo); let g = '';
+  for (let v = Math.ceil(lo); v <= hi; v++) if (v % 2 === 0) g += `<line x1="${x(v)}" x2="${x(v)}" y1="66" y2="71" style="stroke:var(--mut)"/><text x="${x(v)}" y="86" text-anchor="middle" font-size="11" style="fill:var(--mut)">${v}</text>`;
+  g += `<line x1="12" x2="308" y1="66" y2="66" style="stroke:var(--mut)"/>`;
+  pts.forEach((p, i) => { const y = 54 - (i % 3) * 16; g += `<circle cx="${x(p.scores[k])}" cy="${y}" r="5" fill="${col(k)}" opacity=".85"/><text x="${x(p.scores[k]) + 8}" y="${y + 4}" font-size="10" style="fill:var(--mut)">${esc(p.institut.split(' ')[0])}</text>`; });
+  g += `<line x1="${x(guess)}" x2="${x(guess)}" y1="4" y2="66" style="stroke:var(--ink)" stroke-width="2"/><text x="${x(guess)}" y="${reveal ? 94 : 12}" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--ink)">${reveal ? '' : 'vous'}</text>`;
+  if (reveal) { const bv = top.find(a => a.code === k).moy; g += `<line x1="${x(bv)}" x2="${x(bv)}" y1="4" y2="66" style="stroke:var(--red)" stroke-width="3"/><text x="${x(bv)}" y="12" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--red)">Baromètre</text>`; }
+  $('#ve-svg').innerHTML = g;
+}
+function veNew() {
+  const k = VE[veI], pts = LAST.filter(p => p.scores[k] != null).sort((a, b) => a.scores[k] - b.scores[k]);
+  const v = pts.map(p => p.scores[k]), lo = Math.floor(Math.min(...v) - 3), hi = Math.ceil(Math.max(...v) + 3);
+  veCur = { k, pts, lo, hi }; veGap = Math.max(veGap, v[v.length - 1] - v[0]);
+  $('#ve-q').innerHTML = `Manche ${veI + 1} sur ${VE.length}. Voici le dernier sondage de chaque institut pour <b>${esc(name(k))}</b>. Ils ne sont pas d'accord ! Placez le curseur là où se trouve, selon vous, le vrai score.`;
+  const r = $('#ve-r'); r.min = lo; r.max = hi; r.value = ((lo + hi) / 2).toFixed(1); $('#ve-v').textContent = fr(+r.value) + ' %';
+  $('#ve-out').innerHTML = ''; $('#ve-ok').disabled = false; $('#ve-next').disabled = true; veDraw(+r.value, false);
+}
+$('#ve-r').addEventListener('input', e => { $('#ve-v').textContent = fr(+e.target.value) + ' %'; veDraw(+e.target.value, false); });
+$('#ve-ok').addEventListener('click', () => {
+  const g = +$('#ve-r').value, k = veCur.k, bv = top.find(a => a.code === k).moy, err = Math.abs(g - bv), p = Math.max(0, Math.round(33 - 10 * err));
+  veScore += p; veI++; veDraw(g, true);
+  const end = veI >= VE.length;
+  $('#ve-out').innerHTML = `Baromètre 27 : <b>${esc(short(k))} ${fr(bv)} %</b>. Votre écart : ${pt(err)}, <b>+${p} points</b>.` + (end ? `<span class="big">Total : ${veScore} / ${33 * VE.length}</span>` : '');
+  $('#ve-ok').disabled = true; $('#ve-next').disabled = false; $('#ve-next').textContent = end ? 'Rejouer' : 'Suivant';
+  if (end) { lesson('#ve-les', `Pour un même candidat, les instituts s'écartent ici jusqu'à ${pt(veGap)}. Aucun n'a « raison » : chacun a sa part de hasard. En combinant tous les sondages, les erreurs se compensent en partie. C'est le principe du baromètre : une moyenne de nombreux sondages est plus fiable que n'importe quel sondage seul.`); stamp('verite'); veI = 0; veScore = 0; }
+});
+$('#ve-next').addEventListener('click', veNew);
+if (VE.length) veNew(); else $('#ve-q').textContent = 'Pas assez de sondages récents pour ce jeu.';
+
+/* ---------- jeu 3 : démasquez l'institut (le biais) ---------- */
+const MA_POOL = D.instituts.filter(i => i.hypotheses >= 5).flatMap(i => ['LP', 'JLM', 'DL', 'EP', 'RG'].map(k => ({ inst: i.nom, k, b: i.biais[k] }))).filter(q => q.b != null && (Math.abs(q.b) >= 0.6 || Math.abs(q.b) <= 0.15));
+const MA = [...shuffle(MA_POOL.filter(q => Math.abs(q.b) >= 0.6)).slice(0, 3), ...shuffle(MA_POOL.filter(q => Math.abs(q.b) <= 0.15)).slice(0, 1)];
+const MA_Q = shuffle(MA);
+let maI = 0, maOk = 0;
+const maVerdict = b => b >= 0.5 ? 'plus' : b <= -0.5 ? 'moins' : 'pareil';
+function maGauge(b) { const x = v => 160 + v * 70; return `<svg class="viz" width="320" height="52" viewBox="0 0 320 52" aria-hidden="true"><line x1="20" x2="300" y1="22" y2="22" style="stroke:var(--line)" stroke-width="8" stroke-linecap="round"/><line x1="160" x2="160" y1="10" y2="34" style="stroke:var(--mut)" stroke-width="2"/><text x="160" y="48" text-anchor="middle" font-size="11" style="fill:var(--mut)">moyenne des instituts</text><text x="20" y="48" font-size="11" style="fill:var(--mut)">−2 pts</text><text x="300" y="48" text-anchor="end" font-size="11" style="fill:var(--mut)">+2 pts</text><circle cx="${x(Math.max(-2, Math.min(2, b)))}" cy="22" r="9" style="fill:var(--red)"/></svg>`; }
+function maNew() {
+  if (maI >= MA_Q.length) { $('#ma-q').innerHTML = `Terminé : <b>${maOk} bonne${maOk > 1 ? 's' : ''} réponse${maOk > 1 ? 's' : ''} sur ${MA_Q.length}</b>.`; $('#ma-btn').innerHTML = `<button class="btn" type="button" data-r="again">Rejouer</button>`; return; }
+  const q = MA_Q[maI];
+  $('#ma-q').innerHTML = `Question ${maI + 1} sur ${MA_Q.length}. Comparé aux autres instituts, <b>${esc(q.inst)}</b> donne-t-il à <b>${esc(name(q.k))}</b> un score…`;
+  $('#ma-btn').innerHTML = [['plus', 'Plus élevé'], ['pareil', 'Pareil'], ['moins', 'Plus bas']].map(([v, l]) => `<button class="btn" type="button" data-r="${v}">${l}</button>`).join('');
+}
+$('#ma-btn').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  if (b.dataset.r === 'again') { maI = 0; maOk = 0; MA_Q.splice(0, MA_Q.length, ...shuffle(MA)); $('#ma-out').innerHTML = ''; maNew(); return; }
+  const q = MA_Q[maI], good = b.dataset.r === maVerdict(q.b); if (good) maOk++;
+  $('#ma-out').innerHTML = `<span class="${good ? 'ok' : 'ko'}">${good ? 'Bien vu !' : 'Raté.'}</span> ` + (Math.abs(q.b) < 0.5
+    ? `${esc(q.inst)} est dans la moyenne pour ${esc(short(q.k))} (${sgn(q.b)} point).`
+    : `${esc(q.inst)} donne en moyenne <b>${sgn(q.b)} point${Math.abs(q.b) >= 2 ? 's' : ''}</b> à ${esc(short(q.k))} par rapport aux autres. Le baromètre retire cet écart avant de faire la moyenne.`) + maGauge(q.b);
+  maI++; maNew();
+  if (maI >= MA_Q.length) { lesson('#ma-les', `Chaque institut a sa méthode : questionnaire en ligne, façon de corriger l'échantillon, ordre des questions… Résultat, certains voient toujours un candidat un peu plus haut ou un peu plus bas. C'est un <b>biais</b> : il ne disparaît pas en multipliant les sondages du même institut. Le baromètre le mesure pour chaque institut et le corrige, sans supposer qu'un institut a raison.`); stamp('maison'); }
+});
+maNew();
+
+/* ---------- jeu 4 : bruit ou tendance ---------- */
+const WK = D.trajectoires.semaines, wIdx = d => { let i = 0; WK.forEach((s, j) => { if (s <= d) i = j; }); return i; };
+const groups = {}; D.sondages_recents.forEach(p => { const g = p.institut + '|' + p.configuration; (groups[g] = groups[g] || []).push(p); });
+const PAIRS = [];
+Object.values(groups).forEach(g => { g.sort((a, b) => a.date.localeCompare(b.date));
+  for (let i = 1; i < g.length; i++) { const a = g[i - 1], b = g[i], days = (parseD(b.date) - parseD(a.date)) / 864e5; if (days < 5 || days > 50) continue;
+    ['LP', 'JLM', 'DL', 'EP', 'RG'].forEach(k => { if (a.scores[k] == null || b.scores[k] == null || !S[k]) return; const d = b.scores[k] - a.scores[k]; if (Math.abs(d) < 1.5) return;
+      const dB = S[k].moy[wIdx(b.date)] - S[k].moy[wIdx(a.date)];
+      PAIRS.push({ inst: a.institut, k, a, b, d, dB, trend: Math.sign(dB) === Math.sign(d) && Math.abs(dB) >= 1 }); }); } });
+const pick = arr => { const seen = new Set(); return shuffle(arr).filter(p => { const id = p.k + p.b.date; if (seen.has(id)) return false; seen.add(id); return true; }); };
+const BR = shuffle([...pick(PAIRS.filter(p => p.trend)).slice(0, 2), ...pick(PAIRS.filter(p => !p.trend)).slice(0, 2)]);
+let brI = 0, brOk = 0;
+function brNew() {
+  if (brI >= BR.length) { $('#br-n').innerHTML = `Terminé : <b>${brOk} sur ${BR.length}</b>.`; $('#br-une').hidden = true; $('#br-btn').innerHTML = `<button class="btn" type="button" data-r="again">Rejouer</button>`; return; }
+  const p = BR[brI], up = p.d > 0;
+  $('#br-n').innerHTML = `Titre ${brI + 1} sur ${BR.length}. Ce titre annonce-t-il un vrai mouvement de l'opinion, ou un simple bruit de sondage ?`;
+  $('#br-une').hidden = false;
+  $('#br-une').innerHTML = `<small>LE QUOTIDIEN · ${longDate(p.b.date).toUpperCase()}</small><b>« ${esc(short(p.k))} ${up ? 'grimpe' : 'chute'} de ${fr(Math.abs(p.d))} points ! »</b><span class="mut" style="font-size:14px">Sondage ${esc(p.inst)} : ${fr(p.a.scores[p.k])} % le ${fmtDate(p.a.date)}, ${fr(p.b.scores[p.k])} % le ${fmtDate(p.b.date)}.</span>`;
+  $('#br-btn').innerHTML = `<button class="btn" type="button" data-r="1">Vraie tendance</button><button class="btn" type="button" data-r="0">Simple bruit</button>`;
+}
+$('#br-btn').addEventListener('click', e => {
+  const b = e.target.closest('[data-r]'); if (!b) return;
+  if (b.dataset.r === 'again') { brI = 0; brOk = 0; BR.splice(0, BR.length, ...shuffle(BR)); $('#br-out').innerHTML = ''; brNew(); return; }
+  const p = BR[brI], good = (b.dataset.r === '1') === p.trend; if (good) brOk++;
+  $('#br-out').innerHTML = `<span class="${good ? 'ok' : 'ko'}">${good ? 'Bien vu !' : 'Raté.'}</span> Sur la même période, la moyenne de tous les sondages a bougé de <b>${sgn(p.dB)} point${Math.abs(p.dB) >= 2 ? 's' : ''}</b> pour ${esc(short(p.k))}. ` +
+    (p.trend ? 'Les autres instituts voient le même mouvement : c\'est une vraie tendance.' : 'Les autres instituts ne confirment pas : c\'était surtout du bruit.');
+  brI++; brNew();
+  if (brI >= BR.length) { lesson('#br-les', `Un écart de 2 ou 3 points entre deux sondages tient souvent dans la marge d'erreur : ce n'est pas forcément l'opinion qui bouge, c'est le hasard de l'échantillon. Le bon réflexe : attendre que <b>plusieurs instituts</b> voient le même mouvement. Le baromètre fait ce tri automatiquement, et il ne prolonge jamais une tendance au-delà de ce que montrent les sondages.`); stamp('bruit'); }
+});
+if (BR.length) brNew(); else { $('#br-n').textContent = 'Pas assez de sondages successifs pour ce jeu.'; $('#br-une').hidden = true; }
+
+/* ---------- jeu 5 : qui se présente (les candidatures) ---------- */
+const RIGHT = ['DL', 'EP', 'GA', 'BR'];
+const BASE = D.scenarios.find(s => RIGHT.every(k => s.presence[k]));
+let inRace = new Set(RIGHT);
+function renderQui() {
+  $('#qui-btn').innerHTML = RIGHT.map(k => `<button class="btn" type="button" data-k="${k}" aria-pressed="${inRace.has(k)}">${esc(short(k))} ${inRace.has(k) ? 'candidat' : 'retiré'}</button>`).join('');
+  const s = D.scenarios.find(s => RIGHT.every(k => !!s.presence[k] === inRace.has(k)));
+  if (!s) { $('#qui-out').innerHTML = `<div class="answer">Aucun sondage n'a encore testé cette combinaison : impossible de donner un score honnête. Essayez par exemple de retirer Attal et Retailleau.</div>`; return; }
+  const bmap = Object.fromEntries((BASE ? BASE.resultats : []).map(r => [r.code, r.now]));
+  $('#qui-out').innerHTML = `<div class="answer" style="margin-bottom:6px"><b>${esc(scName(s))}</b>${s === BASE ? '' : ' : écart avec la liste complète entre parenthèses'}</div>` +
+    [...s.resultats].sort((a, b) => b.now - a.now).slice(0, 6).map(r => { const d = bmap[r.code] != null && s !== BASE ? r.now - bmap[r.code] : null;
+      return `<div class="l" style="grid-template-columns:96px minmax(0,1fr) 112px"><span>${esc(short(r.code))}</span><div class="track"><div class="fill" style="width:${r.now / 40 * 100}%;background:${col(r.code)}"></div></div><span class="num">${fr(r.now)} %${d != null && Math.abs(d) >= 0.1 ? ` <span class="${d > 0 ? 'up' : 'down'}" style="font-size:12px">(${sgn(d)})</span>` : ''}</span></div>`; }).join('');
+}
+$('#qui-btn').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; inRace.has(k) ? inRace.delete(k) : inRace.add(k); renderQui();
+  lesson('#qui-les', `Quand un candidat se retire, ses électeurs ne disparaissent pas : ils se reportent, surtout sur les candidats proches. Tant que les candidatures ne sont pas connues, chaque score dépend de la liste testée. C'est une source d'incertitude que la marge d'erreur ne montre pas, et c'est pourquoi le baromètre suit chaque liste séparément.`); stamp('qui'); });
+renderQui();
+
+/* ---------- jeu 6 : défi 2022 (le temps) ---------- */
+const H22 = D.histoire_2022.filter(h => ['Emmanuel Macron', 'Marine Le Pen', 'Jean-Luc Mélenchon', 'Éric Zemmour', 'Valérie Pécresse'].includes(h.nom));
+let hiI = 0, hiScore = 0;
+function hiNew() {
+  const h = H22[hiI], elle = /^(Marine|Valérie)/.test(h.nom);
+  $('#hi-q').innerHTML = `Question ${hiI + 1} sur ${H22.length}. Décembre 2021, quatre mois avant le vote : les sondages donnent <b>${esc(h.nom)}</b> à <b>${fr(h.dec)} %</b>. Le 10 avril 2022, quel score fait-${elle ? 'elle' : 'il'} ?`;
+  $('#hi-r').value = h.dec; $('#hi-v').textContent = fr(h.dec) + ' %';
+  $('#hi-out').innerHTML = ''; $('#hi-ok').disabled = false; $('#hi-next').disabled = true;
+}
+$('#hi-r').addEventListener('input', e => $('#hi-v').textContent = fr(+e.target.value) + ' %');
+$('#hi-ok').addEventListener('click', () => {
+  const h = H22[hiI], g = +$('#hi-r').value, err = Math.abs(g - h.resultat), p = Math.max(0, Math.round(20 - 2 * err));
+  hiScore += p; hiI++;
+  const bar = (l, v, c) => `<div class="l"><span>${l}</span><div class="track"><div class="fill" style="width:${v / 40 * 100}%;background:${c}"></div></div><span class="num">${fr(v)} %</span></div>`;
+  const end = hiI >= H22.length;
+  $('#hi-out').innerHTML = `<div class="cmp">${bar('Sondages déc.', h.dec, 'var(--mut)')}${bar('Votre réponse', g, 'var(--blue)')}${bar('Résultat', h.resultat, 'var(--red)')}</div><p style="margin:8px 0 0">Écart : ${pt(err)}, <b>+${p} points</b>.</p>` + (end ? `<span class="big">Total : ${hiScore} / ${20 * H22.length}</span>` : '');
+  $('#hi-ok').disabled = true; $('#hi-next').disabled = false; $('#hi-next').textContent = end ? 'Rejouer' : 'Suivant';
+  if (end) { const m = [...H22].sort((a, b) => (b.resultat - b.dec) - (a.resultat - a.dec)), up = m[0], dn = m[m.length - 1];
+    lesson('#hi-les', `Entre décembre et avril, ${esc(up.nom)} a gagné ${pt(up.resultat - up.dec)} et ${esc(dn.nom)} en a perdu ${pt(dn.dec - dn.resultat)}. Les sondages mesurent l'opinion <b>aujourd'hui</b>, pas le jour du vote : une campagne peut tout changer. C'est la plus grande source d'incertitude, et c'est pourquoi le baromètre affiche les scores du jour, pas une prédiction.`); stamp('h2022'); hiI = 0; hiScore = 0; }
+});
+$('#hi-next').addEventListener('click', hiNew);
+hiNew();
+
+/* ---------- tous les sondages ---------- */
+const pc = ['LP', 'JLM', 'DL', 'EP', 'RG', 'GA', 'BR'];
+const ALLP = D.sondages_recents;
+const ENQ = Object.values(ALLP.reduce((m, p) => { const k = p.institut + '|' + p.date; (m[k] = m[k] || { institut: p.institut, date: p.date, n: p.echantillon, sup: p.echantillon_suppose, lists: [] }).lists.push(p); return m; }, {}))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.institut.localeCompare(b.institut));
+ENQ.forEach(e => e.lists.sort((a, b) => Object.keys(b.scores).length - Object.keys(a.scores).length));
+const PINST = [...new Set(ENQ.map(e => e.institut))].sort();
+const initials = n => { const t = n.match(/[A-Z][a-z]*|\d+/g) || [n]; return t.length > 1 ? t.map(w => /\d/.test(w) ? w : w[0]).join('').slice(0, 3) : n.slice(0, 2).toUpperCase(); };
+const PER = matchMedia('(max-width: 600px)').matches ? 5 : 8, recent = parseD(D.meta.dernier_sondage) - 7 * 864e5;
+let pFilter = '', pPage = 0, pTable = false, qC = '', qO = 'top', qV = 20;
+const qMatch = p => { if (!qC) return true; const v = p.scores[qC]; if (v == null) return false;
+  if (qO === 'top') return Object.entries(p.scores).every(([k, s]) => k === qC || k === 'OT' || s <= v);
+  return qO === 'ge' ? v >= qV : v < qV; };
+const qEnq = () => (pFilter ? ENQ.filter(e => e.institut === pFilter) : ENQ).map(e => ({ ...e, lists: e.lists.filter(qMatch) })).filter(e => e.lists.length);
+$('#pq-c').innerHTML = '<option value="">un candidat…</option>' + pc.map(k => `<option value="${k}">${esc(name(k))}</option>`).join('');
+$('#pstats').innerHTML = [[ENQ.length, 'enquêtes'], [PINST.length, 'instituts'], [ALLP.length, 'listes de candidats testées'], [fmtDate(D.meta.dernier_sondage), 'dernier sondage']].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join('');
+$('#pchips').innerHTML = ['', ...PINST].map(i => `<button class="pchip" type="button" data-i="${esc(i)}" aria-pressed="${i === pFilter}">${i ? esc(i) : 'Tous'}</button>`).join('');
+function drawTL() {
+  const ptl = document.getElementById('ptl');
+  if (!ptl) return;
+  const W = Math.max(220, Math.round(ptl.getBoundingClientRect().width) || 640), narrow = W < 520, L = narrow ? 92 : 150, R = 14, rowH = 26, T = 6, H = T + PINST.length * rowH + 26;
+  const d0 = parseD(ENQ[ENQ.length - 1].date), d1 = parseD(ENQ[0].date), x = d => L + (W - L - R) * (parseD(d) - d0) / Math.max(1, d1 - d0);
+  let g = '';
+  for (let t = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); t <= d1; t = new Date(t.getFullYear(), t.getMonth() + 1, 1)) {
+    const xs = L + (W - L - R) * (t - d0) / Math.max(1, d1 - d0);
+    g += `<line x1="${xs}" x2="${xs}" y1="${T}" y2="${H - 22}" style="stroke:var(--line)" stroke-dasharray="3 3"/><text x="${xs}" y="${H - 6}" text-anchor="middle" font-size="12" style="fill:var(--mut)">${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][t.getMonth()]}</text>`;
+  }
+  const hit = new Set(qEnq().map(e => e.institut + e.date));
+  PINST.forEach((ins, r) => { const y = T + r * rowH + rowH / 2, on = !pFilter || pFilter === ins;
+    g += `<text x="0" y="${y + 4}" font-size="13" font-weight="${pFilter === ins ? 700 : 400}" fill="${on ? 'var(--ink)' : 'var(--mut)'}">${esc(narrow ? ins.split(' ')[0] : ins)}</text><line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--line)"/>`;
+    ENQ.filter(e => e.institut === ins).forEach(e => g += `<circle cx="${x(e.date)}" cy="${y}" r="${4 + Math.sqrt(Math.min(e.n || 1000, 4000) / 1000) * 2.5}" style="fill:var(--blue)" opacity="${on && hit.has(e.institut + e.date) ? 0.85 : 0.15}" style="stroke:var(--paper)" stroke-width="1.5"><title>${esc(ins)}, ${fmtDate(e.date)}, ${e.n} personnes</title></circle>`); });
+  ptl.setAttribute('width', W); ptl.setAttribute('height', H); ptl.setAttribute('viewBox', `0 0 ${W} ${H}`); ptl.style.height = H + 'px'; ptl.innerHTML = g;
+}
+watch(document.getElementById('ptl'), drawTL);
+const pbarHTML = sc => { const ks = Object.keys(sc).filter(k => C[k]).sort((a, b) => sc[b] - sc[a]);
+  return `<div class="pbar" aria-hidden="true">${ks.map(k => `<i style="width:${sc[k]}%;background:${col(k)}"></i>`).join('')}</div><div class="pvals">${ks.filter(k => k !== 'OT').slice(0, 6).map(k => `<span><s style="background:${col(k)}"></s>${esc(short(k))} <b>${fr(sc[k])}</b></span>`).join('')}</div>`; };
+const cardHTML = e => { const m = e.lists[0], rest = e.lists.slice(1), more = qC ? ' correspondante' : '';
+  return `<article class="pcard"><div class="phead"><span class="pbadge" aria-hidden="true">${esc(initials(e.institut))}</span><div><b>${esc(e.institut)}</b><span>${longDate(e.date)} · ${e.n ? e.n.toLocaleString('fr-FR') + ' personnes' : 'échantillon non publié'}${e.sup ? ' ✱' : ''}</span></div>${parseD(e.date) >= recent ? '<span class="pnew">NOUVEAU</span>' : ''}</div>
+<div class="plabel">Droite et centre testés : <b>${esc(m.configuration)}</b></div>${pbarHTML(m.scores)}
+${rest.length ? `<details><summary>Voir ${rest.length === 1 ? `l'autre liste${more}` : `les ${rest.length} autres listes${more ? more + 's' : ' testées'}`}</summary><div class="palt">${rest.map(p => `<div><div class="plabel" style="margin-bottom:4px">${esc(p.configuration)}</div>${pbarHTML(p.scores)}</div>`).join('')}</div></details>` : ''}</article>`; };
+function renderPolls() {
+  const enq = qEnq();
+  if (qC) { const tested = ALLP.filter(p => (!pFilter || p.institut === pFilter) && p.scores[qC] != null), nl = enq.reduce((s, e) => s + e.lists.length, 0);
+    const cond = qO === 'top' ? 'arrive en tête' : (qO === 'ge' ? 'fait au moins ' : 'fait moins de ') + (qO === 'top' ? '' : fr(qV) + ' %');
+    $('#pq-res').hidden = false;
+    $('#pq-res').innerHTML = `<b>${esc(name(qC))} ${cond}</b> dans <b>${nl}</b> des ${tested.length} listes testées${pFilter ? ' par ' + esc(pFilter) : ''}, soit ${enq.length} enquête${enq.length > 1 ? 's' : ''}` + (tested.length ? ` (${Math.round(100 * nl / tested.length)} %).` : '.') + (nl ? '' : ' Aucun sondage ne correspond.');
+  } else $('#pq-res').hidden = true;
+  const rows = pTable ? enq.flatMap(e => e.lists) : enq, per = pTable ? 20 : PER;
+  const pages = Math.max(1, Math.ceil(rows.length / per)); pPage = Math.min(pPage, pages - 1);
+  const slice = rows.slice(pPage * per, (pPage + 1) * per);
+  $('#pcount').textContent = `${enq.length} enquête${enq.length > 1 ? 's' : ''}${pFilter ? ' ' + pFilter : ''} · page ${pPage + 1} sur ${pages}`;
+  $('#pbody').innerHTML = pTable
+    ? `<p class="polls-mobile-hint">Balayez le tableau vers la gauche pour voir tous les scores →</p><div class="panel scroll polls-scroll" tabindex="0" role="region" aria-label="Tableau des sondages, défilement horizontal"><table class="polls stack"><thead><tr><th>Institut</th><th>Fin de l'enquête</th><th>Droite et centre testés</th>${pc.map(k => `<th>${esc(short(k))}</th>`).join('')}</tr></thead><tbody>${slice.map(p => `<tr><td>${esc(p.institut)}${p.echantillon_suppose ? ' ✱' : ''}</td><td>${fmtDate(p.date)}</td><td>${esc(p.configuration)}</td>${pc.map(k => `<td class="typed">${p.scores[k] != null ? fr(p.scores[k]) : '–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    : `<div class="pcards">${slice.map(cardHTML).join('')}</div>`;
+  const nums = [...new Set([0, pPage - 2, pPage - 1, pPage, pPage + 1, pPage + 2, pages - 1])].filter(n => n >= 0 && n < pages).sort((a, b) => a - b);
+  let h = `<button class="btn" type="button" data-p="${pPage - 1}" ${pPage === 0 ? 'disabled' : ''} aria-label="Page précédente">‹</button>`, prev = -1;
+  nums.forEach(n => { if (n - prev > 1) h += '<span class="mut">…</span>'; h += `<button class="btn" type="button" data-p="${n}" aria-pressed="${n === pPage}" aria-label="Page ${n + 1}">${n + 1}</button>`; prev = n; });
+  $('#pager').innerHTML = h + `<button class="btn" type="button" data-p="${pPage + 1}" ${pPage >= pages - 1 ? 'disabled' : ''} aria-label="Page suivante">›</button>`;
+}
+$('#pchips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; pFilter = b.dataset.i; pPage = 0;
+  $('#pchips').querySelectorAll('.pchip').forEach(c => c.setAttribute('aria-pressed', c.dataset.i === pFilter)); drawTL(); renderPolls(); });
+const qUpd = () => { qC = $('#pq-c').value; qO = $('#pq-o').value; const v = parseFloat(String($('#pq-v').value).replace(',', '.')); qV = isNaN(v) ? 0 : v;
+  $('#pq-vw').hidden = qO === 'top'; $('#pq-x').hidden = !qC; pPage = 0; drawTL(); renderPolls(); };
+['#pq-c', '#pq-o', '#pq-v'].forEach(s => $(s).addEventListener('input', qUpd));
+$('#pq').addEventListener('submit', e => { e.preventDefault(); qUpd(); });
+$('#pq-x').addEventListener('click', () => { $('#pq-c').value = ''; $('#pq-o').value = 'top'; qUpd(); });
+$('#pview').addEventListener('click', () => { pTable = !pTable; pPage = 0; $('#pview').textContent = pTable ? 'Vue cartes' : 'Vue tableau'; renderPolls(); });
+$('#pager').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b || b.disabled) return; pPage = +b.dataset.p; renderPolls(); $('#sondages').scrollIntoView({ block: 'start' }); });
+renderPolls();
+
+/* ---------- projection ---------- */
+{
+  const M = [...D.melange].sort((a, b) => b.p_win - a.p_win);
+  const W = M.map(m => ({ k: m.code, v: m.p_win, n: Math.floor(m.p_win) }));
+  let left = 100 - W.reduce((s, w) => s + w.n, 0);
+  [...W].sort((a, b) => (b.v - b.n) - (a.v - a.n)).forEach(w => { if (left > 0) { w.n++; left--; } });
+  const cells = W.flatMap(w => Array(w.n).fill(w.k));
+  const grid = $('#pj-grid');
+  grid.setAttribute('aria-label', 'Sur 100 campagnes simulées : ' + W.filter(w => w.n).map(w => `${short(w.k)} gagne ${w.n} fois`).join(', '));
+  grid.innerHTML = cells.map((k, i) => `<i style="background:${col(k)};transition-delay:${i * 12}ms"></i>`).join('');
+  if (window.IntersectionObserver) { grid.classList.add('anim'); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { grid.classList.add('go'); o.disconnect(); } }), { threshold: 0.2 }).observe(grid); setTimeout(() => grid.classList.add('go'), 4000); }
+  $('#pj-leg').innerHTML = W.filter(w => w.n).map(w => `<span><s style="background:${col(w.k)}"></s>${esc(short(w.k))} <b>${w.n}</b></span>`).join('');
+  const f = W[0], s2 = W[1];
+  $('#pj-sum').innerHTML = `<b>${esc(name(f.k))}</b> gagne <b>${f.n} fois sur 100</b>. ${f.n >= 60 ? 'Favorite, mais pas élue d’avance' : 'Rien n’est joué'} : ${esc(short(s2.k))} l'emporte ${s2.n} fois.`;
+  $('#pj-q').innerHTML = [...M].sort((a, b) => b.p_qualif - a.p_qualif).filter(m => m.p_qualif >= 1).map(m => { const n = Math.round(m.p_qualif);
+    return `<div class="pjrow"><span>${esc(short(m.code))}</span><div class="track"><div class="fill" style="width:${n}%;background:${col(m.code)}"></div></div><span class="num">${n} fois</span></div>`; }).join('');
+  const tot = D.scenarios.reduce((s, x) => s + x.poids, 0), pairs = {};
+  D.scenarios.forEach(sc => Object.entries(sc.finalistes || {}).forEach(([p, v]) => { pairs[p] = (pairs[p] || 0) + v * sc.poids / tot; }));
+  $('#pj-d').innerHTML = Object.entries(pairs).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([p, v]) => { const ks = p.split(' / ').sort((a, b) => (a === 'LP' ? -1 : b === 'LP' ? 1 : 0));
+    return `<div class="pjduel"><span>${ks.map(k => `<s style="background:${col(k)}"></s>${esc(short(k))}`).join(' contre ')}</span><b>${Math.round(v)} fois</b></div>`; }).join('');
+}
+/* ---------- fin projection ---------- */
+renderStamps();
+})();
+</script>
+</body>
+</html>

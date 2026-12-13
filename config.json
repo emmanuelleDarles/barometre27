@@ -1,0 +1,96 @@
+{
+  "election": "Présidentielle 2027",
+  "premier_tour": "2027-04-18",
+  "second_tour": "2027-05-02",
+  "origine_t1": "2026-08-31",
+  "origine_t2": "2026-08-17",
+  "interdiction_publication": [
+    [
+      "2027-04-17",
+      "2027-04-18"
+    ],
+    [
+      "2027-05-01",
+      "2027-05-02"
+    ]
+  ],
+  "scenarios": [
+    {
+      "id": "q4",
+      "nom": "4 candidats droite-centre",
+      "presence": {
+        "DL": 1,
+        "EP": 1,
+        "GA": 1,
+        "BR": 1,
+        "RG": 1
+      },
+      "poids": 0.25
+    },
+    {
+      "id": "ph",
+      "nom": "Philippe + Lisnard",
+      "presence": {
+        "DL": 1,
+        "EP": 1,
+        "GA": 0,
+        "BR": 0,
+        "RG": 1
+      },
+      "poids": 0.3
+    },
+    {
+      "id": "dl",
+      "nom": "Lisnard seul",
+      "presence": {
+        "DL": 1,
+        "EP": 0,
+        "GA": 0,
+        "BR": 0,
+        "RG": 1
+      },
+      "poids": 0.2
+    },
+    {
+      "id": "at",
+      "nom": "Attal + Lisnard",
+      "presence": {
+        "DL": 1,
+        "EP": 0,
+        "GA": 1,
+        "BR": 0,
+        "RG": 1
+      },
+      "poids": 0.15
+    },
+    {
+      "id": "ep",
+      "nom": "Philippe seul",
+      "presence": {
+        "DL": 0,
+        "EP": 1,
+        "GA": 0,
+        "BR": 0,
+        "RG": 1
+      },
+      "poids": 0.1
+    }
+  ],
+  "reglages": {
+    "rmse_t1_at_20pct": 8.0,
+    "sd_t2_common": 3.0,
+    "sd_t2_specific": 2.5,
+    "n_sims": 40000
+  },
+  "couleurs": {
+    "LP": "#1B2A6B",
+    "JLM": "#CC2443",
+    "DL": "#7C8CF0",
+    "EP": "#29A8E0",
+    "RG": "#E0609A",
+    "GA": "#F2A900",
+    "BR": "#3B6FE0",
+    "OT": "#9CA3AF"
+  },
+  "avertissement": "Modèle statistique indépendant : les probabilités mesurent l'incertitude, elles ne prédisent pas le résultat."
+}

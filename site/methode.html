@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2347a5">
+<meta name="description" content="Comment Baromètre 27 transforme tous les sondages de la présidentielle 2027 en un seul score par candidat : collecte, correction des instituts, marge d'erreur, tests sur 2017 et 2022.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baromètre 27">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Méthodologie · Baromètre 27">
+<meta property="og:description" content="Comment Baromètre 27 transforme tous les sondages de la présidentielle 2027 en un seul score par candidat : collecte, correction des instituts, marge d'erreur, tests sur 2017 et 2022.">
+<meta property="og:url" content="https://barometre27.fr/methode.html">
+<meta property="og:image" content="https://barometre27.fr/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baromètre 27 : tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Méthodologie · Baromètre 27">
+<meta name="twitter:description" content="Comment Baromètre 27 transforme tous les sondages de la présidentielle 2027 en un seul score par candidat : collecte, correction des instituts, marge d'erreur, tests sur 2017 et 2022.">
+<meta name="twitter:image" content="https://barometre27.fr/og-image.png">
+<title>Méthodologie · Baromètre 27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Courier+Prime:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--paper:#ffffff;--ink:#14213d;--mut:#4a5675;--blue:#2347a5;--red:#d7263d;--line:#c9d3ea;--tint:#eef2fb;--ok:#1e7a46}
+@supports (color:#000;color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1838);--paper:light-dark(#ffffff,#13214a);--ink:light-dark(#14213d,#eef1fa);--mut:light-dark(#4a5675,#b4bdd6);--blue:light-dark(#2347a5,#8fa9ff);--red:light-dark(#d7263d,#ff7a87);--line:light-dark(#c9d3ea,#2f3f6e);--tint:light-dark(#eef2fb,#1a2a5a);--ok:light-dark(#1e7a46,#7fdba5)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.12;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tri{height:8px;background:linear-gradient(90deg,#2347a5 0 33.3%,#fff 33.3% 66.6%,#d7263d 66.6%)}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-size:20px;color:var(--blue);text-decoration:none}
+.brand span{color:var(--red)}
+.back{font-weight:700;text-decoration:none;padding:10px 0}
+.hero{background:var(--blue);color:#fff;padding:44px 0 40px}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:800}
+.hero p{font-size:clamp(18px,2.2vw,21px);max-width:62ch;margin:14px 0 0}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:40px 20px 20px}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}.toc{position:static!important}}
+.toc{position:sticky;top:80px;align-self:start;font-size:15px}
+.toc b{display:block;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:.06em;color:var(--mut);margin-bottom:8px}
+.toc ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--blue)}
+main section{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+main h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:12px}
+main h2 small{display:block;font-family:"Courier Prime",monospace;font-size:13px;color:var(--red);letter-spacing:.06em;margin-bottom:4px}
+main p{margin:0 0 12px;max-width:72ch}
+.box{background:var(--tint);border-radius:12px;padding:16px 18px;margin:14px 0;max-width:72ch}
+.box strong:first-child{color:var(--red)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.steps div{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.steps b{display:block;font-family:Archivo,sans-serif;font-size:28px;color:var(--blue);line-height:1}
+.steps span{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;width:100%;max-width:760px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12px;color:var(--mut)}
+.typed{font-family:"Courier Prime",monospace}
+.pos{color:var(--ok);font-weight:700}.neg{color:var(--red);font-weight:700}
+dl{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 20px;max-width:780px}
+dt{font-weight:700}dd{margin:0;color:var(--mut)}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}}
+footer{padding:20px 0 40px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Baromètre <span>27</span></a>
+<a class="back" href="index.html">← Retour aux scores</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Méthodologie</h1>
+<p>Comment Baromètre 27 transforme des dizaines de sondages en un seul score par candidat, ce que ce score veut dire, et ce qu'il ne dit pas.</p>
+</div></div>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Sommaire"><b>SOMMAIRE</b><ol>
+<li><a href="#resume">En bref</a></li>
+<li><a href="#donnees">Les sondages utilisés</a></li>
+<li><a href="#temps">Une moyenne qui suit le temps</a></li>
+<li><a href="#instituts">La correction des instituts</a></li>
+<li><a href="#listes">Les listes de candidats</a></li>
+<li><a href="#marge">La marge d'erreur</a></li>
+<li><a href="#t2">Le second tour</a></li>
+<li><a href="#tests">Les tests du modèle</a></li>
+<li><a href="#limites">Ce que le baromètre n'est pas</a></li>
+<li><a href="#maj">Mises à jour et loi</a></li>
+<li><a href="#glossaire">Glossaire</a></li>
+</ol></nav>
+
+<main>
+<section id="resume">
+<h2><small>01</small>En bref</h2>
+<p>Baromètre 27 rassemble tous les sondages publiés sur la présidentielle 2027 et en tire, pour chaque candidat, <b>le score le plus probable aujourd'hui</b>, avec sa marge d'erreur.</p>
+<div class="steps">
+<div><b>1</b><span>On collecte tous les sondages et on les vérifie.</span></div>
+<div><b>2</b><span>On suit l'opinion semaine après semaine.</span></div>
+<div><b>3</b><span>On corrige les habitudes de chaque institut.</span></div>
+<div><b>4</b><span>On tient compte des candidats testés.</span></div>
+<div><b>5</b><span>On calcule le score et sa marge.</span></div>
+</div>
+<p>Le calcul repose sur un modèle statistique dit « bayésien » : il part des sondages, combine toutes les informations disponibles et indique à la fois le score estimé et le degré de certitude.</p>
+</section>
+
+<section id="donnees">
+<h2><small>02</small>Les sondages utilisés</h2>
+<p>Tous les sondages d'intentions de vote publiés depuis septembre 2026 par les instituts membres de la Commission des sondages ou publiant une notice : <span id="d-inst">—</span>. À ce jour : <b id="d-n">—</b> enquêtes.</p>
+<p>Ils sont collectés automatiquement chaque matin (notices des instituts, presse, Wikipédia), puis vérifiés :</p>
+<ul>
+<li>le total des scores doit être compris entre 96 et 104 % (à cause des arrondis) ;</li>
+<li>les doublons sont supprimés (un même sondage repris par plusieurs médias) ;</li>
+<li>la taille de l'échantillon est relevée ; si elle n'est pas connue, une taille prudente est supposée, et la ligne est signalée par ✱ dans le tableau.</li>
+</ul>
+<p>Un institut teste souvent plusieurs listes de candidats dans la même enquête. Chaque liste est gardée, mais l'enquête ne compte pas plusieurs fois : son poids est partagé entre ses listes.</p>
+</section>
+
+<section id="temps">
+<h2><small>03</small>Une moyenne qui suit le temps</h2>
+<p>Le baromètre ne fait pas une simple moyenne de tous les sondages : un sondage de septembre ne dit pas grand-chose de l'opinion de décembre. Le modèle suppose que l'opinion évolue <b>un peu chaque semaine</b>, de façon imprévisible. Il en déduit la courbe la plus compatible avec l'ensemble des sondages.</p>
+<p>Conséquences : les sondages récents comptent plus que les anciens ; un sondage isolé et surprenant fait bouger la courbe, mais pas autant que s'il était confirmé par d'autres ; et le modèle <b>ne prolonge jamais une tendance</b> : si un candidat monte depuis un mois, il ne suppose pas qu'il va continuer.</p>
+<div class="box"><strong>Concrètement.</strong> L'ampleur des variations d'une semaine sur l'autre n'est pas fixée à la main : elle est estimée à partir des sondages eux-mêmes, en cherchant la valeur qui les explique le mieux.</div>
+</section>
+
+<section id="instituts">
+<h2><small>04</small>La correction des instituts</h2>
+<p>Chaque institut a sa méthode : questionnaire en ligne, façon de redresser l'échantillon, formulation des questions… Résultat, certains voient régulièrement un candidat un peu plus haut ou un peu plus bas que les autres. On appelle cela un <b>effet institut</b>.</p>
+<p>Le modèle estime cet effet pour chaque institut et chaque candidat, puis le retire. Il ne suppose pas qu'un institut a raison : par construction, <b>la référence est la moyenne de tous les instituts</b> (les effets s'annulent en moyenne). Voici les effets estimés aujourd'hui, en points :</p>
+<div class="scroll"><table id="t-inst"></table></div>
+<p class="mut" style="font-size:14px;margin-top:8px">Lecture : un « +1,1 » signifie que cet institut donne en moyenne 1,1 point de plus à ce candidat que l'ensemble des instituts. Ces écarts sont faibles, mais ils comptent quand on compare des sondages entre eux.</p>
+</section>
+
+<section id="listes">
+<h2><small>05</small>Les listes de candidats</h2>
+<p>Les candidatures à droite et au centre ne sont pas connues : les instituts testent donc plusieurs listes (avec ou sans Philippe, Attal, Retailleau, Lisnard…). Le modèle mesure ce que change la présence ou l'absence de chacun, ce qui permet de comparer des sondages qui n'ont pas testé les mêmes candidats.</p>
+<p>Le score principal affiché en haut de la page correspond à la liste avec les quatre candidats. Les autres cas sont présentés dans la section « Qui se présente ? ». Une combinaison qu'aucun institut n'a testée n'est jamais affichée : on ne peut pas en donner un score honnête.</p>
+</section>
+
+<section id="marge">
+<h2><small>06</small>La marge d'erreur</h2>
+<p>Chaque score est donné avec une marge, par exemple « 29,9 % (marge : 27,9 à 31,9 %) ». Cela signifie que, d'après les sondages, le score <b>actuel</b> du candidat a <b>9 chances sur 10</b> de se trouver dans cet intervalle.</p>
+<p>Cette marge tient compte de trois choses : la taille des échantillons (un sondage auprès de 1 000 personnes se trompe d'environ 3 points), le nombre de sondages réunis (plus il y en a, plus la marge se resserre), et la correction des instituts (estimer leurs effets ajoute un peu d'incertitude).</p>
+<div class="box"><strong>Prudence.</strong> Les sondages en ligne utilisent des panels de volontaires, et non un vrai tirage au hasard. Leur précision réelle est donc un peu moins bonne que ne le dit la théorie. Le modèle en tient compte en réduisant le poids de chaque sondage : un échantillon de 1 000 personnes compte comme environ 550 personnes tirées au hasard.</div>
+<h3 style="font-size:20px;margin:22px 0 8px">Et le jour du vote ?</h3>
+<p>La meilleure estimation du score d'avril, c'est le score d'aujourd'hui : le modèle ne devine pas dans quel sens la campagne va bouger. En revanche, l'incertitude est bien plus grande. Nos tests sur 2017 et 2022 montrent qu'à quatre mois du vote, l'écart typique entre les sondages et le résultat est d'environ <b>8 points pour un candidat autour de 20 %</b>. C'est pourquoi le baromètre affiche les scores du jour et ne se présente pas comme une prédiction.</p>
+<p>La section <b>Projection</b> de la page d'accueil traduit cette incertitude en résultats concrets : le modèle rejoue 40 000 fois la campagne à partir des scores du jour, en tirant à chaque fois des écarts aussi grands que ceux observés en 2017 et 2022, et en faisant varier les candidatures à droite et au centre selon cinq hypothèses pondérées (détaillées dans la section « Qui se présente ? »). On compte alors, sur 100 campagnes, combien de fois chaque candidat va au second tour et combien de fois il gagne.</p>
+</section>
+
+<section id="t2">
+<h2><small>07</small>Le second tour</h2>
+<p>Le second tour repose uniquement sur les duels réellement testés par les instituts (par exemple Lisnard contre Le Pen). Pour chaque duel, le modèle suit l'évolution du score dans le temps et corrige les effets instituts, comme au premier tour. Un duel testé par très peu de sondages a une marge plus large ; un duel jamais testé n'est pas affiché.</p>
+</section>
+
+<section id="tests">
+<h2><small>08</small>Les tests du modèle</h2>
+<p>Avant d'être mis en ligne, le modèle a été soumis à trois tests :</p>
+<ul>
+<li><b>Sur des données simulées</b>, où l'on connaît la vraie réponse : le vrai score tombait dans la marge annoncée 89 fois sur 100, pour 90 attendues.</li>
+<li><b>À l'aveugle sur 2026</b> : le modèle, calculé avec les sondages jusqu'au 22 novembre, a été confronté aux sondages suivants. Ses marges étaient justes 83 fois sur 100. Il a raté la poussée rapide de David Lisnard, qu'aucune méthode ne pouvait anticiper.</li>
+<li><b>Sur les présidentielles 2017 et 2022</b> : le modèle a été appliqué aux sondages de décembre, puis comparé aux résultats d'avril. C'est ce test qui a fixé l'incertitude à quatre mois du vote (environ 8 points pour un candidat à 20 %).</li>
+</ul>
+<p>Voici ce test pour 2022 : ce que disaient les sondages en décembre 2021, et ce qui s'est passé le 10 avril.</p>
+<div class="scroll"><table id="t-2022"></table></div>
+<p class="mut" style="font-size:14px;margin-top:8px" id="n-2022">Fourchette à 9 chances sur 10 calculée en décembre 2021 pour le jour du vote.</p>
+</section>
+
+<section id="limites">
+<h2><small>09</small>Ce que le baromètre n'est pas</h2>
+<ul>
+<li><b>Pas une prédiction.</b> Il mesure l'opinion aujourd'hui, telle que les sondages la voient.</li>
+<li><b>Pas meilleur que les sondages.</b> Si tous les instituts se trompent dans le même sens, le baromètre se trompe aussi. Il corrige les écarts <i>entre</i> instituts, pas une erreur commune à tous.</li>
+<li><b>Pas un sondage.</b> Baromètre 27 n'interroge personne : il analyse les sondages publiés.</li>
+<li><b>Pas un outil partisan.</b> Aucun parti, média ou institut ne le finance ni ne le relit. Les mêmes règles s'appliquent à tous les candidats.</li>
+</ul>
+</section>
+
+<section id="maj">
+<h2><small>10</small>Mises à jour et loi</h2>
+<p>Le baromètre est recalculé automatiquement chaque jour à 7 h 30, dès qu'un nouveau sondage est disponible. Chaque version est archivée, ce qui permet de vérifier après coup ce qui était affiché à chaque date.</p>
+<p>Conformément à la loi n° 77-808 du 19 juillet 1977 relative aux sondages, aucune mise à jour n'est publiée la veille ni le jour de chaque tour (17-18 avril et 1er-2 mai 2027).</p>
+</section>
+
+<section id="glossaire">
+<h2><small>11</small>Glossaire</h2>
+<dl>
+<dt>Intention de vote</dt><dd>Part des personnes interrogées, certaines d'aller voter et exprimant un choix, qui déclarent vouloir voter pour un candidat.</dd>
+<dt>Échantillon</dt><dd>Les personnes interrogées par un institut, en général 1 000 à 2 500, choisies pour ressembler à l'ensemble des électeurs (âge, sexe, région, profession…).</dd>
+<dt>Marge d'erreur</dt><dd>L'écart possible entre le score mesuré et le vrai score, dû au hasard de l'échantillon.</dd>
+<dt>Effet institut</dt><dd>La tendance d'un institut à donner régulièrement un score un peu plus haut ou plus bas à un candidat.</dd>
+<dt>Liste testée</dt><dd>L'ensemble des candidats proposés aux personnes interrogées dans une question.</dd>
+<dt>Modèle bayésien</dt><dd>Méthode statistique qui combine toutes les informations disponibles et indique, en plus du résultat, le degré de certitude.</dd>
+</dl>
+</section>
+</main>
+</div>
+<footer><div class="wrap">Baromètre 27 · modèle statistique indépendant · <a href="index.html">Retour aux scores</a> · <a href="mentions-legales.html">Mentions légales</a></div></footer>
+
+<script src="data/resultats.js"></script>
+<script>
+{
+const D = window.BAROMETRE;
+if (D) {
+  const fr = n => (Math.round(n * 10) / 10).toLocaleString('fr-FR');
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const C = D.candidats, short = k => k === 'LP' ? 'Le Pen' : C[k].nom.split(' ').slice(-1)[0];
+  document.getElementById('d-n').textContent = D.meta.n_sondages_t1;
+  document.getElementById('d-inst').textContent = D.instituts.map(i => i.nom).join(', ');
+  const ks = ['LP', 'JLM', 'DL', 'RG', 'EP'];
+  const cell = v => { const r = Math.round(v * 10) / 10; return `<td class="typed ${r >= 0.5 ? 'pos' : r <= -0.5 ? 'neg' : ''}">${r > 0 ? '+' : ''}${r === 0 ? '0' : fr(r)}</td>`; };
+  document.getElementById('t-inst').innerHTML = `<thead><tr><th>Institut</th>${ks.map(k => `<th>${esc(short(k))}</th>`).join('')}</tr></thead><tbody>` +
+    D.instituts.map(i => `<tr><td>${esc(i.nom)}</td>${ks.map(k => cell(i.biais[k] || 0)).join('')}</tr>`).join('') + '</tbody>';
+  document.getElementById('t-2022').innerHTML = `<thead><tr><th>Candidat</th><th>Sondages déc. 2021</th><th>Fourchette pour avril</th><th>Résultat</th><th>Écart</th></tr></thead><tbody>` +
+    D.histoire_2022.map(h => { const d = h.resultat - h.dec; return `<tr><td>${esc(h.nom)}</td><td class="typed">${fr(h.dec)} %</td><td class="typed">${fr(h.lo)} – ${fr(h.hi)} %</td><td class="typed"><b>${fr(h.resultat)} %</b></td><td class="typed ${d >= 0 ? 'pos' : 'neg'}">${d > 0 ? '+' : ''}${fr(d)}</td></tr>`; }).join('') + '</tbody>';
+  const out = D.histoire_2022.filter(h => h.resultat < h.lo || h.resultat > h.hi);
+  document.getElementById('n-2022').textContent += ` ${D.histoire_2022.length - out.length} résultats sur ${D.histoire_2022.length} y sont entrés` + (out.length ? ` ; ${out.map(h => h.nom).join(' et ')} en sont sortis. Même avec des fourchettes larges, quatre mois de campagne réservent des surprises.` : '.');
+}
+}
+</script>
+</body>
+</html>

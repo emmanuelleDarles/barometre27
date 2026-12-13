@@ -1,0 +1,8 @@
+# Duels avec Le Pen (pivot LP) — seuls les duels Fillon–Le Pen sont disponibles sur la période
+# challenger|institut|fin|échantillon|% challenger|% pivot
+FIL|Odoxa|2016-11-25|862|71|29
+FIL|Harris Interactive|2016-11-27|6093|67|33
+FIL|Kantar|2016-11-28|1011|66|34
+FIL|Elabe|2016-11-29|941|66|34
+FIL|Ifop|2016-11-30|1882|65|35
+FIL|BVA|2016-12-04|934|67|33

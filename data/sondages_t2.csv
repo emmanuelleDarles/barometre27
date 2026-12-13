@@ -1,0 +1,47 @@
+challenger,pollster,end_date,sample,pct_challenger,pct_LP,source
+JLM,Harris Interactive,2026-11-19,2088.0,35.0,65.0,wikipedia
+JLM,Harris Interactive,2026-11-05,2101.0,32.0,68.0,wikipedia
+JLM,OpinionWay,2026-10-22,973.0,31.0,69.0,wikipedia
+JLM,Harris Interactive,2026-10-21,2094.0,30.0,70.0,wikipedia
+JLM,Ifop,2026-10-19,1928.0,32.0,68.0,wikipedia
+JLM,Elabe,2026-10-16,1701.0,31.0,69.0,wikipedia
+JLM,YouGov,2026-10-15,1094.0,32.0,68.0,wikipedia
+JLM,OpinionWay,2026-10-14,1043.0,32.0,68.0,wikipedia
+JLM,Harris Interactive,2026-10-08,2004.0,33.0,67.0,wikipedia
+JLM,Odoxa,2026-10-07,12005.0,32.0,68.0,wikipedia
+JLM,Harris Interactive,2026-09-24,1974.0,31.0,69.0,wikipedia
+JLM,Harris Interactive,2026-09-10,2052.0,33.0,67.0,wikipedia
+JLM,Ifop,2026-08-25,1598.0,33.0,67.0,wikipedia
+JLM,Harris Interactive,2026-08-19,1764.0,32.0,68.0,wikipedia
+JLM,Harris Interactive,2026-12-03,2000.0,31.0,69.0,presse (taille supposée)
+EP,Harris Interactive,2026-11-05,2101.0,42.0,58.0,wikipedia
+EP,OpinionWay,2026-10-22,973.0,44.0,56.0,wikipedia
+EP,Harris Interactive,2026-10-21,2094.0,43.0,57.0,wikipedia
+EP,Ifop,2026-10-19,1928.0,44.0,56.0,wikipedia
+EP,Elabe,2026-10-16,1701.0,47.5,52.5,wikipedia
+EP,YouGov,2026-10-15,1094.0,48.0,52.0,wikipedia
+EP,OpinionWay,2026-10-14,1043.0,44.0,56.0,wikipedia
+EP,Harris Interactive,2026-10-08,2004.0,44.0,56.0,wikipedia
+EP,Odoxa,2026-10-07,12005.0,47.0,53.0,wikipedia
+EP,Harris Interactive,2026-09-24,1974.0,43.0,57.0,wikipedia
+EP,Harris Interactive,2026-09-10,2052.0,45.0,55.0,wikipedia
+EP,Ifop,2026-08-25,1598.0,48.0,52.0,wikipedia
+EP,Harris Interactive,2026-08-19,1764.0,45.0,55.0,wikipedia
+RG,Harris Interactive,2026-11-05,2101.0,40.0,60.0,wikipedia
+RG,OpinionWay,2026-10-22,973.0,44.0,56.0,wikipedia
+RG,Harris Interactive,2026-10-21,2094.0,41.0,59.0,wikipedia
+RG,Ifop,2026-10-19,1928.0,43.0,57.0,wikipedia
+RG,Elabe,2026-10-16,1701.0,46.5,53.5,wikipedia
+RG,YouGov,2026-10-15,1094.0,45.0,55.0,wikipedia
+RG,OpinionWay,2026-10-14,1043.0,44.0,56.0,wikipedia
+RG,Elabe,2026-08-28,1501.0,43.0,57.0,wikipedia
+RG,Ifop,2026-08-25,1598.0,45.0,55.0,wikipedia
+GA,Ifop,2026-10-19,1928.0,42.0,58.0,wikipedia
+GA,YouGov,2026-10-15,1094.0,45.0,55.0,wikipedia
+GA,Harris Interactive,2026-09-10,2052.0,44.0,56.0,wikipedia
+GA,Ifop,2026-08-25,1598.0,46.0,54.0,wikipedia
+GA,Harris Interactive,2026-08-19,1764.0,43.0,57.0,wikipedia
+BR,Ifop,2026-08-25,1598.0,42.0,58.0,wikipedia
+DL,Ifop,2026-11-30,1400.0,47.0,53.0,presse (taille supposée)
+DL,Harris Interactive,2026-12-03,2000.0,50.0,50.0,presse (taille supposée)
+DL,Odoxa,2026-12-07,2000.0,53.0,47.0,presse (dates et taille supposées)
