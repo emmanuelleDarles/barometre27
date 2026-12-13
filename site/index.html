@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2347a5">
+
+
 <meta name="description" content="Tous les sondages de la présidentielle 2027 réunis en un seul chiffre fiable, corrigé des biais des instituts et mis à jour chaque jour. Méthode publique, site indépendant.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baromètre 27">
@@ -109,6 +109,32 @@ header.top .b27-menu-toggle{display:none}
 }
 @media (max-width:340px){header.top .brand{font-size:18px}header.top nav#b27-sections a{padding:8px 6px;font-size:13px}}
 </style>
+
+
+
+<style id="b27-unified-css">
+header.top.b27-unified{position:sticky;top:0;z-index:1000;overflow:visible;background:var(--paper);border-bottom:1px solid var(--line)}
+header.top.b27-unified>.wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;overflow:visible;padding-block:10px}
+.b27-unified .brand{white-space:nowrap;text-decoration:none}
+.b27-unified #b27-global-nav{display:flex;align-items:center;gap:8px;overflow:visible;flex:0 1 auto;max-width:none;mask-image:none;-webkit-mask-image:none}
+.b27-unified details{position:relative;min-width:0}
+.b27-unified summary,.b27-unified .b27-global-toggle{font:700 14px/1.3 "Public Sans",system-ui,sans-serif;color:var(--blue);background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;list-style:none;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:8px}
+.b27-unified summary::-webkit-details-marker{display:none}
+.b27-unified summary::after{content:'▾';margin-left:auto}
+.b27-unified details[open] summary::after{transform:rotate(180deg)}
+.b27-unified .b27-global-links{position:absolute;right:0;top:100%;width:255px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #0002;z-index:1001}
+.b27-unified #b27-global-nav .b27-global-links a{display:block;color:var(--ink);font:600 14px/1.4 "Public Sans",system-ui,sans-serif;padding:12px;text-decoration:none;white-space:normal;border-radius:6px}
+.b27-unified #b27-global-nav a:hover,.b27-unified #b27-global-nav a[aria-current]{background:var(--tint);color:var(--blue)}
+.b27-unified .b27-global-toggle{display:none}
+@media(max-width:900px){.b27-unified .b27-global-toggle{display:flex}.b27-unified #b27-global-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:12px;max-height:calc(100dvh - 80px);overflow-y:auto;box-shadow:0 12px 24px #0002;flex-direction:column;align-items:stretch}.b27-unified[data-global-open] #b27-global-nav{display:flex}.b27-unified .b27-global-links{position:static;width:auto;box-shadow:none;margin-top:5px}.b27-unified summary{justify-content:space-between}}
+</style>
+<!-- b27-pwa-start -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2347a5">
+<link rel="apple-touch-icon" href="/pwa/icon-192.png">
+<link rel="stylesheet" href="/pwa/app.css">
+<script src="/pwa/app.js"></script>
+<!-- b27-pwa-end -->
 </head>
 <body>
 
@@ -124,47 +150,8 @@ nav a:hover{background:var(--tint)}
 @media(max-width:700px){header.top .wrap{flex-wrap:nowrap;gap:10px;padding-block:6px}.brand{font-size:17px;flex:none}nav.scroll{justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}nav a{padding:10px 9px;font-size:14px}}
 </style>
 <div class="tri"></div>
-<header class="top"><div class="wrap">
-<a class="brand" href="#accueil">Baromètre <span>27</span></a>
-<button type="button" class="b27-menu-toggle" aria-controls="b27-sections" aria-expanded="false"><span>Menu</span><span class="b27-menu-icon" aria-hidden="true"></span></button>
-<nav class="scroll" id="b27-sections" aria-label="Sections">
-<a href="#scores">1er tour</a><a href="#t2">2nd tour</a><a href="#evolution">Évolution</a><a href="#droite">Qui se présente ?</a><a href="#sondages">Tous les sondages</a><a href="#projection">Projection</a><a href="#jeux">Jouer</a><a href="#pourquoi">Pourquoi ce site</a><a href="methode.html">Méthodologie</a>
-</nav>
-</div></header>
-<script id="b27-menu-mobile-v5-js">
-(function(){
-  var header=document.querySelector('header.top');
-  var button=header && header.querySelector('.b27-menu-toggle');
-  var nav=document.getElementById('b27-sections');
-  if(!button || !nav) return;
-  function isOpen(){return header.hasAttribute('data-menu-open');}
-  function setOpen(open,focus){
-    if(open){header.setAttribute('data-menu-open','');}else{header.removeAttribute('data-menu-open');}
-    button.setAttribute('aria-expanded',open?'true':'false');
-    button.querySelector('span').textContent=open?'Fermer':'Menu';
-    if(focus) button.focus();
-  }
-  function current(){
-    var hash=location.hash;var links=nav.querySelectorAll('a');
-    for(var i=0;i<links.length;i++){
-      if(hash && links[i].getAttribute('href')===hash) links[i].setAttribute('aria-current','location');
-      else links[i].removeAttribute('aria-current');
-    }
-  }
-  button.addEventListener('click',function(){setOpen(!isOpen(),false);});
-  nav.addEventListener('click',function(e){
-    var target=e.target;
-    while(target && target!==nav){if(target.tagName==='A'){setOpen(false,false);break;}target=target.parentNode;}
-  });
-  document.addEventListener('click',function(e){if(isOpen()&&!header.contains(e.target))setOpen(false,false);});
-  document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&isOpen())setOpen(false,true);});
-  window.addEventListener('hashchange',function(){setOpen(false,false);current();});
-  var mq=window.matchMedia('(max-width:900px)');
-  function resized(){setOpen(false,false);}
-  if(mq.addEventListener)mq.addEventListener('change',resized);else if(mq.addListener)mq.addListener(resized);
-  current();header.setAttribute('data-menu-ready','');
-})();
-</script>
+<header class="top b27-unified"><div class="wrap"><a class="brand" href="index.html">Baromètre <span>27</span></a><button type="button" class="b27-global-toggle" aria-expanded="false" aria-controls="b27-global-nav">Menu ☰</button><nav id="b27-global-nav" aria-label="Navigation principale"><details><summary>Sondages</summary><div class="b27-global-links"><a href="#scores">1er tour</a><a href="#t2">2nd tour</a><a href="#evolution">Évolution</a><a href="#sondages">Tous les sondages</a></div></details><details><summary>Analyses</summary><div class="b27-global-links"><a href="#droite">Qui se présente ?</a><a href="#projection">Projection</a><a href="#jeux">Jouer</a><a href="laboratoire.html">Laboratoire électoral</a></div></details><details><summary>Observatoire</summary><div class="b27-global-links"><a href="dynamiques.html">Dynamiques électorales</a><a href="candidats.html">Fiches candidats</a><a href="instituts.html">Observatoire des instituts</a><a href="chronologie.html">Chronologie</a><a href="archives.html">Archives électorales</a><a href="open-data.html">Open Data</a></div></details><details><summary>À propos</summary><div class="b27-global-links"><a href="#pourquoi">Pourquoi ce site</a><a href="methode.html">Méthodologie</a><a href="https://github.com/emmanuelleDarles/barometre27" target="_blank" rel="noopener noreferrer">Code source GitHub</a></div></details></nav></div></header>
+
 
 
 <style>
@@ -983,5 +970,9 @@ renderPolls();
 renderStamps();
 })();
 </script>
+
+
+
+<script id="b27-unified-js">(()=>{const h=document.querySelector('.b27-unified'),n=h.querySelector('nav'),b=h.querySelector('button'),ds=[...n.querySelectorAll('details')];function close(){ds.forEach(d=>d.open=false);h.removeAttribute('data-global-open');b.setAttribute('aria-expanded','false')}b.addEventListener('click',()=>{if(h.hasAttribute('data-global-open'))close();else{h.setAttribute('data-global-open','');b.setAttribute('aria-expanded','true')}});ds.forEach(d=>d.querySelector('summary').addEventListener('click',()=>{ds.forEach(x=>{if(x!==d)x.open=false})}));n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('click',e=>{if(!h.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=ds.find(x=>x.open);if(d){d.open=false;d.querySelector('summary').focus()}else if(h.hasAttribute('data-global-open')){close();b.focus()}}});window.addEventListener('resize',()=>{if(innerWidth>900){h.removeAttribute('data-global-open');b.setAttribute('aria-expanded','false')}})})();</script>
 </body>
 </html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2347a5">
+
+
 <meta name="description" content="Comment Baromètre 27 transforme tous les sondages de la présidentielle 2027 en un seul score par candidat : collecte, correction des instituts, marge d'erreur, tests sur 2017 et 2022.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baromètre 27">
@@ -144,7 +144,65 @@ header.top.b27-unified>.wrap{display:flex;align-items:center;justify-content:spa
 .b27-unified .b27-global-toggle{display:none}
 @media(max-width:900px){.b27-unified .b27-global-toggle{display:flex}.b27-unified #b27-global-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:12px;max-height:calc(100dvh - 80px);overflow-y:auto;box-shadow:0 12px 24px #0002;flex-direction:column;align-items:stretch}.b27-unified[data-global-open] #b27-global-nav{display:flex}.b27-unified .b27-global-links{position:static;width:auto;box-shadow:none;margin-top:5px}.b27-unified summary{justify-content:space-between}}
 </style>
-<style>.scientific h3{margin:24px 0 12px;font-size:21px}.equation{display:flex;align-items:center;gap:12px;background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-x:auto}.eqtex{flex:1;min-width:max-content;font-family:serif}.eqno{color:var(--mut);font-size:13px}.toc{max-height:calc(100vh - 100px);overflow-y:auto}@media(max-width:860px){.toc{max-height:none}}</style><link rel="stylesheet" href="vendor/katex/katex.min.css"><script defer src="vendor/katex/katex.min.js"></script></head>
+<style>.scientific h3{margin:24px 0 12px;font-size:21px}.equation{display:flex;align-items:center;gap:12px;background:var(--tint);border:1px solid var(--line);border-radius:9px;padding:14px;margin:12px 0;overflow-x:auto}.eqtex{flex:1;min-width:max-content;font-family:serif}.eqno{color:var(--mut);font-size:13px}.toc{max-height:calc(100vh - 100px);overflow-y:auto}@media(max-width:860px){.toc{max-height:none}}</style><link rel="stylesheet" href="vendor/katex/katex.min.css"><script defer src="vendor/katex/katex.min.js"></script>
+<style id="b27-math-responsive">
+@media (max-width: 768px) {
+
+    .katex-display {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 0;
+        margin: 12px 0;
+        box-sizing: border-box;
+    }
+
+    .katex-display > .katex {
+        display: block;
+        width: max-content;
+        min-width: 100%;
+        font-size: 0.88em;
+        text-align: center;
+    }
+
+    .katex {
+        font-size: 1em;
+    }
+
+    .katex-display .katex-html {
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .katex-display > .katex {
+        font-size: 0.75em;
+    }
+
+    .katex-display {
+        padding: 10px 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .katex-display > .katex {
+        font-size: 0.68em;
+    }
+}
+</style>
+
+<!-- b27-pwa-start -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2347a5">
+<link rel="apple-touch-icon" href="/pwa/icon-192.png">
+<link rel="stylesheet" href="/pwa/app.css">
+<script src="/pwa/app.js"></script>
+<!-- b27-pwa-end -->
+</head>
 <body>
 <div class="tri"></div>
 <header class="top b27-unified"><div class="wrap"><a class="brand" href="index.html">Baromètre <span>27</span></a><button type="button" class="b27-global-toggle" aria-expanded="false" aria-controls="b27-global-nav">Menu ☰</button><nav id="b27-global-nav" aria-label="Navigation principale"><details><summary>Sondages</summary><div class="b27-global-links"><a href="index.html#scores">1er tour</a><a href="index.html#t2">2nd tour</a><a href="index.html#evolution">Évolution</a><a href="index.html#sondages">Tous les sondages</a></div></details><details><summary>Analyses</summary><div class="b27-global-links"><a href="index.html#droite">Qui se présente ?</a><a href="index.html#projection">Projection</a><a href="index.html#jeux">Jouer</a><a href="laboratoire.html">Laboratoire électoral</a></div></details><details><summary>Observatoire</summary><div class="b27-global-links"><a href="dynamiques.html">Dynamiques électorales</a><a href="candidats.html">Fiches candidats</a><a href="instituts.html">Observatoire des instituts</a><a href="chronologie.html">Chronologie</a><a href="archives.html">Archives électorales</a><a href="open-data.html">Open Data</a></div></details><details><summary>À propos</summary><div class="b27-global-links"><a href="index.html#pourquoi">Pourquoi ce site</a><a href="methode.html" aria-current="page">Méthodologie</a><a href="https://github.com/emmanuelleDarles/barometre27" target="_blank" rel="noopener noreferrer">Code source GitHub</a></div></details></nav></div></header>
