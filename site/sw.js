@@ -1,9 +1,146 @@
-const CACHE='b27-pwa-v1';
-const PAGES=['/','/index.html','/methode.html','/mentions-legales.html','/dynamiques.html','/candidats.html','/instituts.html','/laboratoire.html','/chronologie.html','/archives.html','/open-data.html'];
-const ASSETS=['/observatoire.css','/observatoire.js','/historique-observatoire.json','/data/resultats.js','/data/resultats.json','/pwa/app.js','/pwa/app.css','/manifest.webmanifest','/pwa/icon-192.png','/pwa/icon-512.png','/pwa/maskable-512.png'];
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.allSettled([...PAGES,...ASSETS].map(async p=>{const r=await fetch(p,{cache:'reload'});if(r.ok)await c.put(p,r)}));await self.skipWaiting()})()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('b27-pwa-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
-const stale=new Set();
-async function notify(id){if(!id)return;stale.add(id);const c=await self.clients.get(id);if(c)c.postMessage({type:'B27_STALE'})}
-self.addEventListener('message',e=>{if(e.data?.type==='B27_STATUS'&&stale.has(e.source?.id))e.source.postMessage({type:'B27_STALE'})});
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('range'))return;if(!(r.mode==='navigate'||PAGES.includes(u.pathname)||ASSETS.includes(u.pathname)||u.pathname.startsWith('/vendor/')||u.pathname.startsWith('/data/')||/\.(css|js|png|ico|woff2?|svg|json|csv)$/.test(u.pathname)))return;e.respondWith((async()=>{const c=await caches.open(CACHE);const key=u.pathname+u.search;try{const res=await fetch(r,{cache:'no-store'});if(res.ok){try{await c.put(key,res.clone())}catch{} }if(res.status>=500)throw Error('server');return res}catch{const old=await c.match(key)||(!u.search?await c.match(u.pathname):undefined);if(old){await notify(e.resultingClientId||e.clientId);return old}return new Response(r.mode==='navigate'?'Page indisponible hors connexion. Reconnectez-vous puis rechargez.':'Ressource indisponible',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}})}})())});
+const CACHE = 'b27-pwa-themes-v6';
+
+const CORE = [
+    '/',
+    '/index.html',
+    '/data/resultats.js',
+    '/data/resultats.json',
+    '/pwa/app.js',
+    '/pwa/app.css',
+    '/manifest.webmanifest',
+    '/pwa/icon-192.png',
+    '/pwa/icon-512.png'
+];
+
+async function network(request, timeout = 4000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+
+    try {
+        return await fetch(request, {
+            cache: 'no-store',
+            signal: controller.signal
+        });
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+self.addEventListener('install', event => {
+    event.waitUntil((async () => {
+        const cache = await caches.open(CACHE);
+
+        await Promise.allSettled(
+            CORE.map(async path => {
+                const response = await network(path);
+                if (response.ok) {
+                    await cache.put(path, response);
+                }
+            })
+        );
+
+        await self.skipWaiting();
+    })());
+});
+
+self.addEventListener('activate', event => {
+    event.waitUntil((async () => {
+        await self.clients.claim();
+    })());
+});
+
+const stale = new Set();
+
+async function notify(id) {
+    if (!id) return;
+    stale.add(id);
+
+    try {
+        const client = await self.clients.get(id);
+        if (client) {
+            client.postMessage({type: 'B27_STALE'});
+        }
+    } catch {}
+}
+
+self.addEventListener('message', event => {
+    if (
+        event.data?.type === 'B27_STATUS' &&
+        stale.has(event.source?.id)
+    ) {
+        event.source.postMessage({type: 'B27_STALE'});
+    }
+});
+
+self.addEventListener('fetch', event => {
+    const request = event.request;
+    const url = new URL(request.url);
+
+    if (
+        request.method !== 'GET' ||
+        url.origin !== self.location.origin ||
+        request.headers.has('range')
+    ) return;
+
+    const navigation = request.mode === 'navigate';
+    const data = url.pathname.startsWith('/data/');
+
+    const asset =
+        /\.(css|js|png|ico|woff2?|svg|json|csv|webmanifest)$/
+        .test(url.pathname);
+
+    if (!navigation && !data && !asset) return;
+
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE);
+
+        try {
+            const response = await network(request);
+
+            if (response.status >= 500) {
+                throw new Error('Server unavailable');
+            }
+
+            if (response.ok) {
+                try {
+                    await cache.put(request, response.clone());
+                } catch {}
+            }
+
+            return response;
+
+        } catch {
+            let cached = await cache.match(request);
+
+            if (!cached) {
+                const keys = await caches.keys();
+
+                for (const key of keys.reverse()) {
+                    if (!key.startsWith('b27-pwa-')) continue;
+
+                    const oldCache = await caches.open(key);
+                    cached = await oldCache.match(request);
+
+                    if (cached) break;
+                }
+            }
+
+            if (cached) {
+                await notify(
+                    event.resultingClientId || event.clientId
+                );
+                return cached;
+            }
+
+            return new Response(
+                'Ressource temporairement indisponible.',
+                {
+                    status: 503,
+                    headers: {
+                        'Content-Type': 'text/plain; charset=utf-8'
+                    }
+                }
+            );
+        }
+    })());
+});

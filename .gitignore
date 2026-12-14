@@ -1,37 +1,41 @@
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.coverage
 
-# Secrets
+*.avant-*
+*.backup
+*.bak
+*.bak*
+# Collecte documentaire
+.coverage
+credentials.json
+data/thematiques/a_verifier.json
+data/thematiques/collecte_status.json
+data/thematiques/*.lock
+data/thematiques/rapports/
+data/thematiques/*.sqlite*
+.DS_Store
 .env
 .env.*
 !.env.example
-*.pem
-*.key
-credentials.json
-secrets.json
-
-# Sauvegardes
-sauvegardes/
-*.bak
-*.backup
-*.avant-*
-*.old
-
-# Logs et fichiers temporaires
-*.log
-*.tmp
-tmp/
-
-# Système et IDE
-.DS_Store
+# Fichiers locaux
 .idea/
-.vscode/
-
 # Infrastructure privée
 installer_node10.sh
 installer_node*.sh
+*.key
+*.log
+# Logs et fichiers temporaires
+*.old
+*.pem
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Python
+sauvegardes/
+# Sauvegardes
+# Secrets
+secrets.json
+# Système et IDE
+*.tmp
+tmp/
+.venv/
+venv/
+.vscode/
